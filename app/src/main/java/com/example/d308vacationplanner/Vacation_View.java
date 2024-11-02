@@ -1,6 +1,7 @@
 package com.example.d308vacationplanner;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-public class Vacation_View extends AppCompatActivity {
+public class Vacation_View extends AppCompatActivity  implements VacationItemClickListener{
     RecyclerView recyclerView;
     List<Item_Vacation> itemList;
     Adapter_Vacation vacationAdapter;
@@ -40,6 +41,12 @@ public class Vacation_View extends AppCompatActivity {
 
         vacationAdapter = new Adapter_Vacation(itemList);
         recyclerView.setAdapter(vacationAdapter);
+
+        vacationAdapter.setClickListener(this);
     }
 
+    @Override
+    public void onClick(View v, int pos) {
+        //Add code to display new view
+    }
 }

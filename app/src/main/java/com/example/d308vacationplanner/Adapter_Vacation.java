@@ -19,7 +19,10 @@ import java.util.List;
 public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.ViewHolder_Vacation> {
 
     private List<Item_Vacation> itemList;
-
+    public VacationItemClickListener clickListener;
+    public void setClickListener(VacationItemClickListener vListener){
+        this.clickListener = vListener;
+    }
     public Adapter_Vacation(List<Item_Vacation>itemList){
         this.itemList = itemList;
     }
@@ -53,7 +56,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
         return itemList.size();
     }
 
-    public static class ViewHolder_Vacation extends RecyclerView.ViewHolder{
+    public class ViewHolder_Vacation extends RecyclerView.ViewHolder implements View.OnClickListener{
         //Holds references to the views within the item layout.
         TextView title;
         TextView hotel;
@@ -65,6 +68,15 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
             hotel = itemView.findViewById(R.id.hotel_txt);
             startDate = itemView.findViewById(R.id.start_txt);
             endDate = itemView.findViewById(R.id.end_txt);
+
+            itemView.setOnClickListener(this);
+        }
+
+        @Override
+        public void onClick(View v) {
+            if(clickListener != null){
+                clickListener.onClick(v, getAdapterPosition());
+            }
         }
     }
 }
