@@ -8,12 +8,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.w3c.dom.Text;
+import com.example.d308vacationplanner.UI.Item_Vacation;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.ViewHolder_Vacation> {
@@ -41,7 +39,6 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
     public void onBindViewHolder(@NonNull ViewHolder_Vacation holder, int position) {
         //Binds the data from the dataset to the Vacation view within the view holder.
         DateFormat dateFormat = new SimpleDateFormat("mm-dd-yyyy");
-
 
         Item_Vacation item = itemList.get(position);
         holder.title.setText(item.getTitle());

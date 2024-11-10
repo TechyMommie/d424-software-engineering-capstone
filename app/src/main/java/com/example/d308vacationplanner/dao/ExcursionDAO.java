@@ -1,0 +1,30 @@
+package com.example.d308vacationplanner.dao;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import com.example.d308vacationplanner.entities.Excursion;
+
+import java.util.List;
+
+@Dao
+public interface ExcursionDAO {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    void Insert(Excursion excursion);
+
+    @Update
+    void Update(Excursion excursion);
+
+    @Delete
+    void Delete(Excursion excursion);
+
+    @Query("SELECT * FROM excursions ORDER BY date ASC")
+    List<Excursion> getAllExcursions();
+
+    @Query("SELECT * FROM excursions WHERE vacationId=:vacation ORDER BY date ASC;")
+    List<Excursion> getAssociatedExcursions(int vacation);
+}

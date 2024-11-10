@@ -3,11 +3,12 @@ package com.example.d308vacationplanner;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextClock;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.d308vacationplanner.UI.Item_Excursion;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;

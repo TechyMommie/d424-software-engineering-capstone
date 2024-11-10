@@ -1,4 +1,4 @@
-package com.example.d308vacationplanner;
+package com.example.d308vacationplanner.UI;
 
 import java.util.Date;
 

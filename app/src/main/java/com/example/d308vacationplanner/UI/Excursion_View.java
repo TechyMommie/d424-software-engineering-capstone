@@ -1,10 +1,13 @@
-package com.example.d308vacationplanner;
+package com.example.d308vacationplanner.UI;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.d308vacationplanner.Adapter_Excursion;
+import com.example.d308vacationplanner.R;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -38,8 +41,8 @@ public class Excursion_View extends AppCompatActivity{
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(layoutManager);
 
-        //excursionAdapter = new Adapter_Excursion(itemExcursionList);
-        //recyclerView.setAdapter(excursionAdapter);
+        excursionAdapter = new Adapter_Excursion(itemExcursionList);
+        recyclerView.setAdapter(excursionAdapter);
 
 
     }
