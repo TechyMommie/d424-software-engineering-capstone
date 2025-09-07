@@ -2,6 +2,7 @@ package com.example.d308vacationplanner.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -32,7 +33,8 @@ public class MainActivity extends AppCompatActivity {
         btnEnter.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
-                Intent intent = new Intent(MainActivity.this, Vacation_View.class);
+                Log.d("NAV","Button clicked");
+                 Intent intent = new Intent(MainActivity.this, Vacation_View.class);
                 startActivity(intent);
             }
         });

@@ -20,7 +20,8 @@ public class Vacation {
     //private Excursion excursionId; This may need to be a list?
 
     public Vacation(String vacationTitle, int vacationId, String hotelName, String startDate, String endDate) {
-        this.vacationTitle = vacationTitle;this.vacationId = vacationId;
+        this.vacationId = vacationId;
+        this.vacationTitle = vacationTitle;
         this.hotelName = hotelName;
         this.startDate = startDate;
         this.endDate = endDate;

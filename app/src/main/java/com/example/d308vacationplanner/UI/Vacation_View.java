@@ -2,6 +2,7 @@ package com.example.d308vacationplanner.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +34,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     @Override
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
+        Log.d("NAV","Detail_Vacation onCreate()");
         setContentView(R.layout.activity_vacations);
 
         recyclerView = findViewById(R.id.VacationViewRecyclerView);
@@ -61,7 +63,13 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     public void onClick(View v, int pos) {
         repository=new Repository(getApplication());
         Vacation clicked = vacationAdapter.getItem(pos);
+
+
+
+        Log.d("NAV","Button clicked");//for testing
         Intent i = new Intent(this, Detail_Vacation.class);
+
+
         i.putExtra("vacationId", clicked.getVacationId());
         startActivity(i);
         //recyclerView = findViewById(R.id.recyclerView);

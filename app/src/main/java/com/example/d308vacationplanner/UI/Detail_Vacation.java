@@ -41,7 +41,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_detail);
 
-        int vacationId = getIntent().getIntExtra("vacationId", -1);
+        int vacationId = getIntent().getIntExtra("", -1);
         if(vacationId == -1){
             finish();// no id passed; bail or show error
             return;
