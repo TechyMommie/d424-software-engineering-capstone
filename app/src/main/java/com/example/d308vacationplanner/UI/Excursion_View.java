@@ -27,7 +27,7 @@ public class Excursion_View extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_excursions);
-        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView = findViewById(R.id.VacationViewRecyclerView);
         itemExcursionList = new ArrayList<>();
 
         Item_Excursion item1 = new Item_Excursion("Underwater",d1);

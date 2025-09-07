@@ -4,27 +4,27 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "excursions")
-public class Excursion{
+public class Excursion {
     @PrimaryKey(autoGenerate = true)
-    private int excursionID;
+    private int excursionId;
     private String excursionTitle;
     private Long date;
 
-    private int vacationID;
+    private int vacationId;
 
-    public Excursion(int excursionID, String excursionTitle, Long date, int vacationID) {
-        this.excursionID = excursionID;
+    public Excursion(int excursionId, String excursionTitle, Long date, int vacationId) {
+        this.excursionId = excursionId;
         this.excursionTitle = excursionTitle;
         this.date = date;
-        this.vacationID = vacationID;
+        this.vacationId = vacationId;
     }
 
-    public int getVacationID() {
-        return vacationID;
+    public int getVacationId() {
+        return vacationId;
     }
 
-    public void setVacationID(int vacationID) {
-        this.vacationID = vacationID;
+    public void setVacationId(int vacationId) {
+        this.vacationId = vacationId;
     }
 
     public Long getDate() {
@@ -43,11 +43,11 @@ public class Excursion{
         this.excursionTitle = excursionName;
     }
 
-    public int getExcursionID() {
-        return excursionID;
+    public int getExcursionId() {
+        return excursionId;
     }
 
-    public void setExcursionID(int excursionID) {
-        this.excursionID = excursionID;
+    public void setExcursionId(int excursionID) {
+        this.excursionId = excursionID;
     }
 }

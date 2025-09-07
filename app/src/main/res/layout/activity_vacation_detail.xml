@@ -197,7 +197,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
+            android:id="@+id/VacationViewRecyclerView"
             android:layout_width="412dp"
             android:layout_height="361dp"
             android:background="#f7f3e9" />

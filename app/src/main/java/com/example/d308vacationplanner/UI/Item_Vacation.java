@@ -3,6 +3,7 @@ package com.example.d308vacationplanner.UI;
 import java.util.Date;
 
 public class Item_Vacation {
+    int id;
     String title,hotel;
     Date startDate, endDate;
 
@@ -13,34 +14,27 @@ public class Item_Vacation {
         this.endDate = endDate;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
+    //Get
+    public String getTitle() {return title;}
+    public int getId() {return id;}
     public String getHotel() {
         return hotel;
     }
-
-    public void setHotel(String hotel) {
-        this.hotel = hotel;
-    }
-
     public Date getStartDate() {
         return startDate;
     }
-
-    public void setStartDate(Date startDate) {
-        this.startDate = startDate;
-    }
-
     public Date getEndDate() {
         return endDate;
     }
 
+    //Set
+    public void setTitle(String title) {this.title = title;}
+    public void setHotel(String hotel) {
+        this.hotel = hotel;
+    }
+    public void setStartDate(Date startDate) {
+        this.startDate = startDate;
+    }
     public void setEndDate(Date endDate) {
         this.endDate = endDate;
     }

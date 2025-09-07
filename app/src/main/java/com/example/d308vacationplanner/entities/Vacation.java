@@ -2,8 +2,11 @@ package com.example.d308vacationplanner.entities;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.room.TypeConverter;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 @Entity(tableName = "vacations")
 public class Vacation {
@@ -14,12 +17,14 @@ public class Vacation {
     private String startDate;
     private String endDate;
 
+    //private Excursion excursionId; This may need to be a list?
+
     public Vacation(String vacationTitle, int vacationId, String hotelName, String startDate, String endDate) {
-        this.vacationTitle = vacationTitle;
-        this.vacationId = vacationId;
+        this.vacationTitle = vacationTitle;this.vacationId = vacationId;
         this.hotelName = hotelName;
         this.startDate = startDate;
         this.endDate = endDate;
+        //this.excursionId = excursionId.getExcursionID();
     }
 
     public int getVacationId() {

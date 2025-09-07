@@ -2,6 +2,8 @@ package com.example.d308vacationplanner.database;
 
 import android.app.Application;
 
+import androidx.lifecycle.LiveData;
+
 import com.example.d308vacationplanner.dao.ExcursionDAO;
 import com.example.d308vacationplanner.dao.VacationDAO;
 import com.example.d308vacationplanner.entities.Excursion;
@@ -13,10 +15,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class Repository {
+
     private ExcursionDAO mExcursionDAO;
     private VacationDAO mVacationDAO;
     private List<Excursion> mAllExcursions;
-    private List<Vacation> mAllVacations;
+    private LiveData<List<Vacation>> mAllVacations;
     private static int NUMBER_OF_THREADS=4;
     static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
@@ -28,7 +31,7 @@ public class Repository {
     }
 
 //Vacations
-    public List<Vacation>getmAllVacations(){
+    public LiveData<List<Vacation>> getmAllVacations(){
         databaseExecutor.execute(()->{
             mAllVacations=mVacationDAO.getAllVacations();
         });
@@ -127,5 +130,17 @@ public class Repository {
         }catch(InterruptedException e){
             e.printStackTrace();
         }
+    }
+
+    public void fillIfEmpty() {
+        databaseExecutor.execute(()->{
+                    //Test Code
+                    Vacation item1 = new Vacation("Item1",1,"Hotel1", "2025/11/21" ,"2025/12/3");
+                    Vacation item2 = new Vacation("Item2",2,"Hotel2","2025/11/21" ,"2025/12/3");
+                    Vacation item3 = new Vacation("Item3",3,"Hotel3","2025/11/21" ,"2025/12/3");
+                    mVacationDAO.Insert(item1);
+                    mVacationDAO.Insert(item2);
+                    mVacationDAO.Insert(item3);
+        });
     }
 }

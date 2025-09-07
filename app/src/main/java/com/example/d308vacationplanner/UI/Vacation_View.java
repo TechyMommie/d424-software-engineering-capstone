@@ -14,18 +14,19 @@ import com.example.d308vacationplanner.VacationItemClickListener;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Vacation;
 
+import java.lang.reflect.GenericArrayType;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 public class Vacation_View extends AppCompatActivity  implements VacationItemClickListener {
     RecyclerView recyclerView;
-    List<Item_Vacation> itemVacationList;
+    List<Vacation> itemVacationList;
     Adapter_Vacation vacationAdapter;
 
     //Test Code
-    Date d1 = new Date(2025, 11, 21);
-    Date d3 = new Date(2025, 12, 3);
+//    Date d1 = new Date(2025, 11, 21);
+//    Date d3 = new Date(2025, 12, 3);
     private Repository repository;
 
 
@@ -33,35 +34,36 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacations);
-        recyclerView = findViewById(R.id.recyclerView);
-        itemVacationList = new ArrayList<>();
 
-        //Test Code
-        Item_Vacation item1 = new Item_Vacation("Item1","Hotel1",d1,d3);
-        Item_Vacation item2 = new Item_Vacation("Item2","Hotel2",d1,d3);
-        Item_Vacation item3 = new Item_Vacation("Item3","Hotel3",d1,d3);
+        recyclerView = findViewById(R.id.VacationViewRecyclerView);
+        //LinearLayoutManager layoutManager = new LinearLayoutManager(this);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        itemVacationList.add(item1);
-        itemVacationList.add(item2);
-        itemVacationList.add(item3);
-
-        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
-        recyclerView.setLayoutManager(layoutManager);
-
-        vacationAdapter = new Adapter_Vacation(itemVacationList);
+        vacationAdapter = new  Adapter_Vacation(new ArrayList<>());
+        vacationAdapter.setClickListener(this);
         recyclerView.setAdapter(vacationAdapter);
 
-        vacationAdapter.setClickListener(this);
+        //recyclerView.setAdapter(vacationAdapter);
+
+        //vacationAdapter.setClickListener(this);
+        repository = new Repository(getApplication());
+        repository.fillIfEmpty();
+
+        //itemVacationList = repository.getmAllVacations();
+        repository.getmAllVacations().observe(this,vacation -> {
+            if(vacation == null)return;
+            vacationAdapter.setData(vacation);
+        });
 
     }
 
     @Override
     public void onClick(View v, int pos) {
         repository=new Repository(getApplication());
-        Vacation vacation = new Vacation("Item1",1,"Hotel1",d1.toString(),d3.toString());
-        repository.insert(vacation);
-        //Open associated item's detail view
-        Intent intent = new Intent(Vacation_View.this, Detail_Vacation.class);
-        startActivity(intent);
+        Vacation clicked = vacationAdapter.getItem(pos);
+        Intent i = new Intent(this, Detail_Vacation.class);
+        i.putExtra("vacationId", clicked.getVacationId());
+        startActivity(i);
+        //recyclerView = findViewById(R.id.recyclerView);
     }
 }
