@@ -43,8 +43,8 @@ public class Repository {
         return mAllVacations;
     }
 
-    public LiveData<Vacation>getVacation(int id) {
-        return mVacationDAO.getVacationById(id);
+    public LiveData<Vacation>getVacation(int vacationId) {
+        return mVacationDAO.getVacationById(vacationId);
     }
 
     public void insert(Vacation vacation) {
@@ -91,7 +91,9 @@ public class Repository {
 
         return mAllExcursions;
     }
-
+    public LiveData<Excursion>getExcursion(int excursionId) {
+        return mExcursionDAO.getExcursionById(excursionId);
+    }
     public LiveData<List<Excursion>>getAssociatedExcursions(int vacationId){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationId);

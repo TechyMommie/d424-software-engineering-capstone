@@ -26,6 +26,9 @@ public interface ExcursionDAO {
     @Query("SELECT * FROM excursions ORDER BY date ASC")
     LiveData<List<Excursion>> getAllExcursions();
 
+    @Query("SELECT * FROM excursions WHERE excursionID=:excursionId;")
+    LiveData<Excursion> getExcursionById(int excursionId);
+
     @Query("SELECT * FROM excursions WHERE vacationId=:vacation ORDER BY date ASC;")
     LiveData<List<Excursion>> getAssociatedExcursions(int vacation);
 }

@@ -2,7 +2,6 @@ package com.example.d308vacationplanner.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,7 +9,6 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,10 +17,8 @@ import com.example.d308vacationplanner.Adapter_Vacation;
 import com.example.d308vacationplanner.DateFmt;
 import com.example.d308vacationplanner.ExcursionItemClickListener;
 import com.example.d308vacationplanner.R;
-import com.example.d308vacationplanner.ViewModel.VacationViewModel;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Excursion;
-import com.example.d308vacationplanner.entities.Vacation;
 
 import java.util.ArrayList;
 import java.util.List;

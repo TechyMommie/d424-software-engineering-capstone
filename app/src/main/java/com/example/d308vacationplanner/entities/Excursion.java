@@ -1,7 +1,10 @@
 package com.example.d308vacationplanner.entities;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+
+import com.example.d308vacationplanner.dao.ExcursionDAO;
 
 @Entity(tableName = "excursions")
 public class Excursion {
