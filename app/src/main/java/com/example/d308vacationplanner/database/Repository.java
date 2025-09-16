@@ -10,7 +10,6 @@ import com.example.d308vacationplanner.entities.Excursion;
 import com.example.d308vacationplanner.entities.Vacation;
 
 import java.util.List;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -18,7 +17,7 @@ public class Repository {
 
     private ExcursionDAO mExcursionDAO;
     private VacationDAO mVacationDAO;
-    private List<Excursion> mAllExcursions;
+    private LiveData<List<Excursion>> mAllExcursions;
     private LiveData<List<Vacation>> mAllVacations;
     private static int NUMBER_OF_THREADS=4;
     static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
@@ -42,6 +41,10 @@ public class Repository {
         }
 
         return mAllVacations;
+    }
+
+    public LiveData<Vacation>getVacation(int id) {
+        return mVacationDAO.getVacationById(id);
     }
 
     public void insert(Vacation vacation) {
@@ -76,7 +79,7 @@ public class Repository {
     }
 
 //Excursions
-    public List<Excursion>getmAllExcursions(){
+    public LiveData<List<Excursion>>getmAllExcursions(){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAllExcursions();
         });
@@ -89,7 +92,7 @@ public class Repository {
         return mAllExcursions;
     }
 
-    public List<Excursion>getAssociatedExcursions(int vacationId){
+    public LiveData<List<Excursion>>getAssociatedExcursions(int vacationId){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationId);
         });
@@ -132,7 +135,7 @@ public class Repository {
         }
     }
 
-    public void fillIfEmpty() {
+    public void fillVacationIfEmpty() {
         databaseExecutor.execute(()->{
                     //Test Code
                     Vacation item1 = new Vacation("Item1",1,"Hotel1", "2025/11/21" ,"2025/12/3");
@@ -141,6 +144,21 @@ public class Repository {
                     mVacationDAO.Insert(item1);
                     mVacationDAO.Insert(item2);
                     mVacationDAO.Insert(item3);
+        });
+    }
+
+    public void fillExcursionIfEmpty(){
+        databaseExecutor.execute(()->{
+            Excursion item1 = new Excursion(1,"Boat Ride","2025/11/26", 1);
+            Excursion item2 = new Excursion(1,"Boat Ride","2025/11/26", 1);
+            Excursion item3 = new Excursion(1,"Boat Ride","2025/11/26", 2);
+            Excursion item4 = new Excursion(1,"Boat Ride","2025/11/26", 3);
+            Excursion item5 = new Excursion(1,"Boat Ride","2025/11/26", 3);
+            mExcursionDAO.Insert(item1);
+            mExcursionDAO.Insert(item2);
+            mExcursionDAO.Insert(item3);
+            mExcursionDAO.Insert(item4);
+            mExcursionDAO.Insert(item5);
         });
     }
 }

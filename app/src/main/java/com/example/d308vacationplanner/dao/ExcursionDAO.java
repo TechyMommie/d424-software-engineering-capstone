@@ -1,5 +1,6 @@
 package com.example.d308vacationplanner.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -23,8 +24,8 @@ public interface ExcursionDAO {
     void Delete(Excursion excursion);
 
     @Query("SELECT * FROM excursions ORDER BY date ASC")
-    List<Excursion> getAllExcursions();
+    LiveData<List<Excursion>> getAllExcursions();
 
     @Query("SELECT * FROM excursions WHERE vacationId=:vacation ORDER BY date ASC;")
-    List<Excursion> getAssociatedExcursions(int vacation);
+    LiveData<List<Excursion>> getAssociatedExcursions(int vacation);
 }

@@ -8,11 +8,11 @@ public class Excursion {
     @PrimaryKey(autoGenerate = true)
     private int excursionId;
     private String excursionTitle;
-    private Long date;
+    private String date;
 
     private int vacationId;
 
-    public Excursion(int excursionId, String excursionTitle, Long date, int vacationId) {
+    public Excursion(int excursionId, String excursionTitle, String date, int vacationId) {
         this.excursionId = excursionId;
         this.excursionTitle = excursionTitle;
         this.date = date;
@@ -27,11 +27,11 @@ public class Excursion {
         this.vacationId = vacationId;
     }
 
-    public Long getDate() {
+    public String getDate() {
         return date;
     }
 
-    public void setDate(Long date) {
+    public void setDate(String date) {
         this.date = date;
     }
 

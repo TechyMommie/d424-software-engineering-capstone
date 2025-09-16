@@ -36,7 +36,7 @@
         app:layout_constraintTop_toBottomOf="@id/linearLayout3">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/VacationViewRecyclerView"
+            android:id="@+id/VacationViewExcursionRecyclerView"
             android:layout_width="411dp"
             android:layout_height="match_parent"
             android:background="#f7f3e9"

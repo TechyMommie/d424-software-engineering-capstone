@@ -2,77 +2,85 @@ package com.example.d308vacationplanner.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308vacationplanner.Adapter_Excursion;
 import com.example.d308vacationplanner.Adapter_Vacation;
+import com.example.d308vacationplanner.DateFmt;
 import com.example.d308vacationplanner.ExcursionItemClickListener;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.ViewModel.VacationViewModel;
 import com.example.d308vacationplanner.database.Repository;
+import com.example.d308vacationplanner.entities.Excursion;
+import com.example.d308vacationplanner.entities.Vacation;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Detail_Vacation extends AppCompatActivity implements ExcursionItemClickListener {
     RecyclerView recyclerView;
-    List<Item_Excursion> itemExcursionList;
+    Repository repository;
+    LiveData<List<Excursion>> itemExcursionList;
     Adapter_Excursion excursionAdapter;
     Adapter_Vacation vacationAdapter;
-//    int VacationId;
-//    int ExcursionId;
-//    String title,hotel;
-//    Date startdate,endDate;
-//    EditText titleEdit;
-//    Item_Vacation item;
-//    Date d1 = new Date(2025, 11, 21);
-//    Date d3 = new Date(2025, 12, 3);
-
-    private Repository repository;
+    private TextView txtTitle, txtHotel, txtStart,txtEnd;
+    public static final String EXTRA_VACATION_ID =
+            "com.example.d308vacationplanner.vacationId";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_detail);
 
-        int vacationId = getIntent().getIntExtra("", -1);
-        if(vacationId == -1){
-            finish();// no id passed; bail or show error
+        int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
+        if (vacationId == -1) {
+            Toast.makeText(this, "Missing vacation id", Toast.LENGTH_SHORT).show();
+            finish();
             return;
         }
 
-        recyclerView = findViewById(R.id.VacationViewRecyclerView);
-        itemExcursionList = new ArrayList<>();
+        txtTitle = findViewById(R.id.title_txt);
+        txtHotel = findViewById(R.id.hotel_txt);
+        txtStart = findViewById(R.id.start_txt);
+        txtEnd = findViewById(R.id.end_txt);
 
-        VacationViewModel vm = new ViewModelProvider(this).get(VacationViewModel.class);
-
-//        //TestCode
-//        Item_Excursion item1 = new Item_Excursion("Boat Ride",d1);
-//        Item_Excursion item2 = new Item_Excursion("Diving",d1);
-//        Item_Excursion item3 = new Item_Excursion("Bus Ride",d3);
-//
-//        itemExcursionList.add(item1);
-//        itemExcursionList.add(item2);
-//        itemExcursionList.add(item3);
-
-        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
-        recyclerView.setLayoutManager(layoutManager);
-
-        excursionAdapter = new Adapter_Excursion(itemExcursionList);
+        recyclerView = findViewById(R.id.VacationViewExcursionRecyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        excursionAdapter = new Adapter_Excursion(new ArrayList<>());
+        excursionAdapter.setClickListener(this);
         recyclerView.setAdapter(excursionAdapter);
 
-        excursionAdapter.setClickListener(this);
+        repository = new Repository(getApplication());
+
+        repository.getVacation(vacationId).observe(this, v-> {
+            if(v == null) return;
+            txtTitle.setText(v.getVacationTitle());
+            txtHotel.setText(v.getHotelName());
+            txtStart.setText(DateFmt.format(v.getStartDate()));
+            txtEnd.setText(DateFmt.format(v.getEndDate()));
+        });
+
+        repository.getAssociatedExcursions(vacationId).observe(this,excursions -> {
+            if(excursions == null)return;
+            excursionAdapter.setData(excursions);
+        });
+
     }
+
 
     @Override
     public void onClick(View v, int pos) {
-        repository = new Repository(getApplication());
+        //repository = new Repository(getApplication());
         //List<Item_Excursion> allExcursions = repository.getmAllExcursions();
         //final Adapter_Excursion adapterExcursion = new Adapter_Excursion(allExcursions);
     }

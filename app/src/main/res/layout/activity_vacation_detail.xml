@@ -17,7 +17,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/vacationdetail_title"
+            android:id="@+id/vacationDetailHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="4sp"
@@ -40,7 +40,7 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/title_lbl"
+                    android:id="@+id/vacationDetailTitle_lbl"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4sp"
@@ -49,7 +49,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/hotel_lbl"
+                    android:id="@+id/vacationDetailHotel_lbl"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4sp"
@@ -58,7 +58,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/start_lbl"
+                    android:id="@+id/vacationDetailStart_lbl"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="4sp"
@@ -67,7 +67,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/end_lbl"
+                    android:id="@+id/vacationDetailEnd_lbl"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="4sp"
@@ -87,7 +87,6 @@
                     android:id="@+id/title_txt"
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
-                    android:hint="title"
                     android:padding="4sp"
                     android:textSize="30sp"
                     android:textStyle="bold">
@@ -98,7 +97,6 @@
                     android:id="@+id/hotel_txt"
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
-                    android:hint="hotel"
                     android:padding="4sp"
                     android:textSize="30sp"
                     android:textStyle="bold">
@@ -109,7 +107,6 @@
                     android:id="@+id/start_txt"
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
-                    android:hint="start date"
                     android:padding="4sp"
                     android:textSize="30sp"
                     android:textStyle="bold">
@@ -120,7 +117,6 @@
                     android:id="@+id/end_txt"
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
-                    android:hint="end date"
                     android:padding="4sp"
                     android:textSize="30sp"
                     android:textStyle="bold">
@@ -197,7 +193,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/VacationViewRecyclerView"
+            android:id="@+id/VacationViewExcursionRecyclerView"
             android:layout_width="412dp"
             android:layout_height="361dp"
             android:background="#f7f3e9" />

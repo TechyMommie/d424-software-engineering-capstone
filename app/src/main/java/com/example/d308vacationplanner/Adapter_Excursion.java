@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308vacationplanner.UI.Item_Excursion;
+import com.example.d308vacationplanner.entities.Excursion;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -17,13 +18,13 @@ import java.util.List;
 public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.ViewHolder_Excursion>{
     //Holds reference to the views within the item layout.
 
-    private List<Item_Excursion> itemList;
+    private List<Excursion> itemList;
     public ExcursionItemClickListener clickListener;
 
     public void setClickListener(ExcursionItemClickListener eListener){
         this.clickListener = eListener;
     }
-    public Adapter_Excursion (List<Item_Excursion>itemList){
+    public Adapter_Excursion (List<Excursion>itemList){
         this.itemList = itemList;
     }
 
@@ -35,22 +36,24 @@ public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.Vi
         return new ViewHolder_Excursion(itemView);
     }
 
-
-
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Excursion holder, int position){
         //Binds the data from the dataset to the Excursion view within the view holder.
-        DateFormat dateFormat = new SimpleDateFormat("mm-dd-yyyy");
 
-        Item_Excursion item = itemList.get(position);
-        holder.title.setText(item.getTitle());
-        holder.date.setText(dateFormat.format(item.getDate()));
+        Excursion item = itemList.get(position);
+        holder.title.setText(item.getExcursionTitle());
+        holder.date.setText(DateFmt.format(item.getDate()));
     }
 
     @Override
     public int getItemCount(){
         //Returns the total number of items iin the dataset
         return itemList.size();
+    }
+
+    public void setData(List<Excursion> data){
+        this.itemList = data;
+        notifyDataSetChanged();
     }
 
     public class ViewHolder_Excursion extends RecyclerView.ViewHolder implements View.OnClickListener {

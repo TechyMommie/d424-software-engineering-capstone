@@ -26,9 +26,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
     public void setClickListener(VacationItemClickListener vListener){
         this.clickListener = vListener;
     }
-    public Adapter_Vacation(List<Vacation>itemList){
-        this.itemList = itemList;
-    }
+    public Adapter_Vacation(List<Vacation>itemList){this.itemList = itemList;}
 
     @NonNull
     @Override
@@ -46,8 +44,8 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
         Vacation item = itemList.get(position);
         holder.txtTitle.setText(item.getVacationTitle());
         holder.txtHotel.setText(item.getHotelName());
-        holder.txtStartDate.setText(DateFmt.format(item.getStartDate()));//== null ? "": item.getStartDate());
-        holder.txtEndDate.setText(DateFmt.format(item.getEndDate())); //== null ? "": item.getEndDate());
+        holder.txtStartDate.setText(DateFmt.format(item.getStartDate()));
+        holder.txtEndDate.setText(DateFmt.format(item.getEndDate()));
         holder.boundItem =item;
     }
 
@@ -88,10 +86,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
                 clickListener.onClick(v,position);
             }
 
-            Intent intent = new Intent(v.getContext(), Detail_Vacation.class);
-            intent.putExtra("vacationId",item.getVacationId());
-            v.getContext().startActivity(intent);
-        }
+         }
     }
 
 }
