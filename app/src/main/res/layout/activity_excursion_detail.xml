@@ -95,13 +95,21 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <Button
-            android:id="@+id/btnEdit"
+            android:id="@+id/btnExcursionEdit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/excursionEdit"
             app:layout_constraintEnd_toEndOf="parent"
             tools:layout_editor_absoluteY="341dp">
 
+        </Button>
+        <Button
+            android:id="@+id/btnExcursionDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/excursionDelete"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:layout_editor_absoluteY="341dp">
         </Button>
     </LinearLayout>
 

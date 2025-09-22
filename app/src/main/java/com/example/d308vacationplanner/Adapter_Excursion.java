@@ -8,11 +8,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.d308vacationplanner.UI.Item_Excursion;
 import com.example.d308vacationplanner.entities.Excursion;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.List;
 
 public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.ViewHolder_Excursion>{
@@ -55,6 +52,8 @@ public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.Vi
         this.itemList = data;
         notifyDataSetChanged();
     }
+
+    public Excursion getItem(int position){return itemList.get(position);}
 
     public class ViewHolder_Excursion extends RecyclerView.ViewHolder implements View.OnClickListener {
         TextView title;

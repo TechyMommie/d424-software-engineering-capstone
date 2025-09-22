@@ -36,6 +36,12 @@
             android:exported="false"
             android:label="Excursion Details">
         </activity>
+        <activity
+            android:name=".UI.Edit_Excursion"
+            android:exported="false"
+            android:label="Edit Excursion">
+        </activity>
+
     </application>
 
 </manifest>

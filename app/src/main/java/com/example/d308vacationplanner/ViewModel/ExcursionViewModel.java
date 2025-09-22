@@ -31,9 +31,9 @@ public class ExcursionViewModel extends AndroidViewModel {
 
     }
     //Insert
-    public void addNewExcursion(Excursion excursion){ repository.insert(excursion);}
+    public void addNewExcursion(Excursion excursion){ repository.insertExcursion(excursion);}
     //Delete
-    public void deleteExcursion(Excursion excursion){repository.delete(excursion);}
+    public void deleteExcursion(Excursion excursion){repository.deleteExcursion(excursion);}
     //Update
-    public void updateExcursion(Excursion excursion){repository.update(excursion);}
+    public void updateExcursion(Excursion excursion){repository.updateExcursion(excursion);}
 }

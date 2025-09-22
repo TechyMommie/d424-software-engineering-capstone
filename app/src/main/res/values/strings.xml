@@ -10,11 +10,14 @@
     <string name="add_hotel">Add Hotel</string>
     <string name="add_start">Add Start Date</string>
     <string name="add_end">Add End Date</string>
-    <string name="vacationedit">Edit Vacation</string>
+    <string name="vacationEdit">Edit Vacation</string>
+    <string name="vacationDelete">Delete Vacation</string>
     <string name="SaveVacation">Save</string>
     <string name="Cancel">Cancel</string>
     <string name="excursionEdit">Edit Excursion</string>
+    <string name="excursionDelete">Delete Excursion</string>
     <string name="add_date">Add Date</string>
     <string name="excursion">Excursion</string>
+    <string name="Add_Excursion">Add Excursion</string>
     <string name="vacationDetail">Vacation Details</string>
 </resources>

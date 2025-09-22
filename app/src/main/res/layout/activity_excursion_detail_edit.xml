@@ -94,7 +94,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <Button
-            android:id="@+id/btnSaveVacation"
+            android:id="@+id/btnSaveExcursion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="36dp"
@@ -102,10 +102,12 @@
             app:layout_constraintEnd_toStartOf="@+id/btnCancel"
             app:layout_constraintHorizontal_bias="0.923"
             app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteY="341dp"></Button>
+            tools:layout_editor_absoluteY="341dp">
+
+        </Button>
 
         <Button
-            android:id="@+id/btnCancel"
+            android:id="@+id/btnCancelExcursion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/Cancel"

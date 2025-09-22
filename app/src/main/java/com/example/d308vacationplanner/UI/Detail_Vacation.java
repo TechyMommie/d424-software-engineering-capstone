@@ -40,7 +40,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
 
         int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
         if (vacationId == -1) {
-            Toast.makeText(this, "Missing vacation id", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Missing vacation id", Toast.LENGTH_SHORT).show();//Remove
             finish();
             return;
         }
@@ -70,15 +70,22 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             if(excursions == null)return;
             excursionAdapter.setData(excursions);
         });
+        findViewById(R.id.btnAddExcursion).setOnClickListener(v->{
+            Intent i = new Intent(Detail_Vacation.this,Edit_Excursion.class);
+            i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, vacationId);
+            startActivity(i);
+        });
+
 
     }
 
 
     @Override
     public void onClick(View v, int pos) {
-        //repository = new Repository(getApplication());
-        //List<Item_Excursion> allExcursions = repository.getmAllExcursions();
-        //final Adapter_Excursion adapterExcursion = new Adapter_Excursion(allExcursions);
+        Excursion clicked = excursionAdapter.getItem(pos);
+        Intent i = new Intent(Detail_Vacation.this, Detail_Excursion.class);
+        i.putExtra(Detail_Excursion.EXTRA_EXCURSION_ID, clicked.getExcursionId());
+        startActivity(i);
     }
 
     public void enterExcursions(View v){

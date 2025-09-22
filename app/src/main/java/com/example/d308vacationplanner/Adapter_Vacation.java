@@ -9,16 +9,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.d308vacationplanner.UI.Detail_Vacation;
-import com.example.d308vacationplanner.UI.Item_Vacation;
-import com.example.d308vacationplanner.UI.Vacation_View;
 import com.example.d308vacationplanner.entities.Vacation;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.ViewHolder_Vacation> {
     private List<Vacation> itemList;

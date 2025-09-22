@@ -1,6 +1,6 @@
 package com.example.d308vacationplanner.database;
-
 import android.app.Application;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 
@@ -20,121 +20,75 @@ public class Repository {
     private LiveData<List<Excursion>> mAllExcursions;
     private LiveData<List<Vacation>> mAllVacations;
     private static int NUMBER_OF_THREADS=4;
-    static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+    //static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+    static final ExecutorService databaseExecutor= Executors.newSingleThreadExecutor();
 
     public Repository(Application application) {
         VacationDatabaseBuilder db=VacationDatabaseBuilder.getDatabase(application);
         mExcursionDAO = db.excursionDAO();
         mVacationDAO = db.vacationDAO();
-
     }
 
-//Vacations
+    //Vacations
     public LiveData<List<Vacation>> getmAllVacations(){
-        databaseExecutor.execute(()->{
-            mAllVacations=mVacationDAO.getAllVacations();
-        });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            throw new RuntimeException(e);
-        }
-
-        return mAllVacations;
+            return mVacationDAO.getAllVacations();
     }
 
     public LiveData<Vacation>getVacation(int vacationId) {
         return mVacationDAO.getVacationById(vacationId);
     }
 
-    public void insert(Vacation vacation) {
+    public void insertVacation(Vacation vacation) {
         databaseExecutor.execute(()->{
-            mVacationDAO.Insert(vacation);
+            try{mVacationDAO.Insert(vacation);}
+            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
-    public void update(Vacation vacation){
+
+    public void updateVacation(Vacation vacation){
         databaseExecutor.execute(()->{
-            mVacationDAO.Update(vacation);
+            try{mVacationDAO.Update(vacation);}
+            catch (Exception ex) { Log.e("DB", "updateVacation failed", ex); }
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
     public void delete(Vacation vacation){
         databaseExecutor.execute(()->{
-            mVacationDAO.Delete(vacation);
+            try{mVacationDAO.Delete(vacation);}
+            catch (Exception ex) { Log.e("DB", "deleteVacation failed", ex);}
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
 
 //Excursions
     public LiveData<List<Excursion>>getmAllExcursions(){
-        databaseExecutor.execute(()->{
-            mAllExcursions=mExcursionDAO.getAllExcursions();
-        });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            throw new RuntimeException(e);
-        }
-
-        return mAllExcursions;
-    }
-    public LiveData<Excursion>getExcursion(int excursionId) {
-        return mExcursionDAO.getExcursionById(excursionId);
+        return mAllExcursions=mExcursionDAO.getAllExcursions();
     }
     public LiveData<List<Excursion>>getAssociatedExcursions(int vacationId){
-        databaseExecutor.execute(()->{
-            mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationId);
-        });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            throw new RuntimeException(e);
-        }
+        return mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationId);
+    }
 
-        return mAllExcursions;
+    public LiveData<Excursion> getExcursion(int excursionId) {
+        return mExcursionDAO.getExcursionById(excursionId);
     }
-    public void insert(Excursion excursion) {
+
+    public void insertExcursion(Excursion excursion) {
         databaseExecutor.execute(()->{
-            mExcursionDAO.Insert(excursion);
+            try{mExcursionDAO.Insert(excursion);}
+            catch (Exception ex) { Log.e("DB", "insertExcursion failed", ex); }
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
-    public void update(Excursion excursion){
+
+    public void updateExcursion(Excursion excursion){
         databaseExecutor.execute(()->{
-            mExcursionDAO.Update(excursion);
+            try{mExcursionDAO.Update(excursion);}
+            catch (Exception ex) { Log.e("DB", "updateExcursion failed", ex); }
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
-    public void delete(Excursion excursion){
+
+    public void deleteExcursion(Excursion excursion){
         databaseExecutor.execute(()->{
-            mExcursionDAO.Delete(excursion);
+            try{mExcursionDAO.Delete(excursion);}
+            catch (Exception ex) { Log.e("DB", "deleteExcursion failed", ex); }
         });
-        try{
-            Thread.sleep(1000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
     }
 
     public void fillVacationIfEmpty() {
@@ -152,15 +106,9 @@ public class Repository {
     public void fillExcursionIfEmpty(){
         databaseExecutor.execute(()->{
             Excursion item1 = new Excursion(1,"Boat Ride","2025/11/26", 1);
-            Excursion item2 = new Excursion(1,"Boat Ride","2025/11/26", 1);
-            Excursion item3 = new Excursion(1,"Boat Ride","2025/11/26", 2);
-            Excursion item4 = new Excursion(1,"Boat Ride","2025/11/26", 3);
-            Excursion item5 = new Excursion(1,"Boat Ride","2025/11/26", 3);
+            Excursion item2 = new Excursion(1,"City Tour","2025/11/27", 1);
             mExcursionDAO.Insert(item1);
             mExcursionDAO.Insert(item2);
-            mExcursionDAO.Insert(item3);
-            mExcursionDAO.Insert(item4);
-            mExcursionDAO.Insert(item5);
         });
     }
 }
