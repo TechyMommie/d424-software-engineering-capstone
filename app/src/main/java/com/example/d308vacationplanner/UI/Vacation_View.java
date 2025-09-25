@@ -15,15 +15,20 @@ import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.VacationItemClickListener;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Vacation;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import kotlin.OverloadResolutionByLambdaReturnType;
 
 public class Vacation_View extends AppCompatActivity  implements VacationItemClickListener {
     RecyclerView recyclerView;
     LiveData<List<Vacation>> itemVacationList;
     Adapter_Vacation vacationAdapter;
     private Repository repository;
+    public static final String EXTRA_MODE = "MODE";
+    public static final String MODE_ADD = "ADD";
 
 
     @Override
@@ -48,6 +53,13 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
             vacationAdapter.setData(vacation);
         });
 
+        FloatingActionButton fab = findViewById(R.id.AddFAB);
+        fab.setOnClickListener(v->{
+            Intent i = new Intent(Vacation_View.this, Edit_Vacation.class);
+            i.putExtra(EXTRA_MODE, MODE_ADD);
+            startActivity(i);
+        });
+
     }
 
     @Override
@@ -56,5 +68,11 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         Intent i = new Intent(Vacation_View.this, Detail_Vacation.class);
         i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, clicked.getVacationId());
         startActivity(i);
+    }
+
+    @Override
+    protected void onResume(){
+        //Refresh list when returning.
+        super.onResume();
     }
 }

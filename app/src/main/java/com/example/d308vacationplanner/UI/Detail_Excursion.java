@@ -62,7 +62,7 @@ public class Detail_Excursion extends AppCompatActivity {
                             repository.deleteExcursion(currentExcursion);
                             Toast.makeText(this, "Excursion deleted.",Toast.LENGTH_SHORT).show();
                             finish();
-                        }
+                          }
                         else{
                             Toast.makeText(this,"Nothing to delete.",Toast.LENGTH_SHORT).show();
                         }

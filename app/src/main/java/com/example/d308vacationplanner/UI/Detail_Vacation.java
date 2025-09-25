@@ -1,5 +1,6 @@
 package com.example.d308vacationplanner.UI;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -19,6 +20,7 @@ import com.example.d308vacationplanner.ExcursionItemClickListener;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Excursion;
+import com.example.d308vacationplanner.entities.Vacation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,7 @@ import java.util.List;
 public class Detail_Vacation extends AppCompatActivity implements ExcursionItemClickListener {
     RecyclerView recyclerView;
     Repository repository;
+    private Vacation currentVacation;
     LiveData<List<Excursion>> itemExcursionList;
     Adapter_Excursion excursionAdapter;
     Adapter_Vacation vacationAdapter;
@@ -60,6 +63,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
 
         repository.getVacation(vacationId).observe(this, v-> {
             if(v == null) return;
+            currentVacation = v;
             txtTitle.setText(v.getVacationTitle());
             txtHotel.setText(v.getHotelName());
             txtStart.setText(DateFmt.format(v.getStartDate()));
@@ -70,13 +74,36 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             if(excursions == null)return;
             excursionAdapter.setData(excursions);
         });
+
+        findViewById(R.id.btnVacationEdit).setOnClickListener(v->{
+            Intent i = new Intent(Detail_Vacation.this, Edit_Vacation.class);
+            i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, vacationId);
+            startActivity(i);
+        });
+
+        findViewById(R.id.btnVacationDelete).setOnClickListener(v->{
+            new AlertDialog.Builder(this)
+                    .setTitle("Are you sure you want to delete this Vacation?")
+                    .setMessage("This can not be undone.")
+                    .setPositiveButton("Delete",(d,w)->{
+                        if(currentVacation != null){
+                            repository.deleteVacation(currentVacation);
+                            Toast.makeText(this, "Vacation deleted.",Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+                        else{
+                            Toast.makeText(this,"Nothing to delete.",Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton("Cancel",null)
+                    .show();
+        });;
+
         findViewById(R.id.btnAddExcursion).setOnClickListener(v->{
             Intent i = new Intent(Detail_Vacation.this,Edit_Excursion.class);
             i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, vacationId);
             startActivity(i);
         });
-
-
     }
 
 

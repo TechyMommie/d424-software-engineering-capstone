@@ -31,11 +31,11 @@ public class Edit_Excursion extends AppCompatActivity {
         //excursionId = getIntent().getIntExtra(Detail_Excursion.EXTRA_EXCURSION_ID, -1);
         if(excursionId != -1){
              repository.getExcursion(excursionId).observe(this,e->{
-                 if(e== null)return;
+                 if(e == null)return;
                  txtTitle.setText(e.getExcursionTitle());
                  txtDate.setText(e.getDate());
              });
-            //Set save button click to set new values.
+            //Set save button click for edited excursions.
             findViewById(R.id.btnSaveExcursion).setOnClickListener(v->{
                 String title = txtTitle.getText().toString().trim();
                 String date = txtDate.getText().toString().trim();
@@ -48,7 +48,6 @@ public class Edit_Excursion extends AppCompatActivity {
                     finish();
                 });
             });
-            //finish();
             return;
         }
         else if (vacationId != -1){

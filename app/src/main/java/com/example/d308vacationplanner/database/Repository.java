@@ -51,7 +51,7 @@ public class Repository {
             catch (Exception ex) { Log.e("DB", "updateVacation failed", ex); }
         });
     }
-    public void delete(Vacation vacation){
+    public void deleteVacation(Vacation vacation){
         databaseExecutor.execute(()->{
             try{mVacationDAO.Delete(vacation);}
             catch (Exception ex) { Log.e("DB", "deleteVacation failed", ex);}

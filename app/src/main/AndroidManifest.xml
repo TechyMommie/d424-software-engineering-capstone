@@ -32,6 +32,11 @@
             android:label="Vacation Details">
         </activity>
         <activity
+            android:name=".UI.Edit_Vacation"
+            android:exported="false"
+            android:label="Edit Vacation">
+        </activity>
+        <activity
             android:name=".UI.Detail_Excursion"
             android:exported="false"
             android:label="Excursion Details">
