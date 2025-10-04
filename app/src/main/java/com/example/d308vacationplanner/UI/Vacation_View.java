@@ -62,6 +62,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
     }
 
+    //Open Detail Vacation View
     @Override
     public void onClick(View v, int pos) {
         Vacation clicked = vacationAdapter.getItem(pos);

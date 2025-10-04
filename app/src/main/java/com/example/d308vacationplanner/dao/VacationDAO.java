@@ -15,6 +15,7 @@ import java.util.List;
 
 @Dao
 public interface VacationDAO {
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void Insert(Vacation vacation);
 
@@ -33,4 +34,11 @@ public interface VacationDAO {
     @Query("SELECT * FROM excursions WHERE vacationId = :vacationId ORDER BY date")
     LiveData<List<Excursion>> getExcursionsForVacation(int vacationId);
 
+    @Query(" DELETE FROM vacations " +
+            "WHERE vacationId = :vacationId " +
+            "AND NOT EXISTS (SELECT 1 FROM excursions WHERE vacationId = :vacationId)")
+    int deleteIfNoExcursions(long vacationId);
+
+    @Query("SELECT * FROM vacations WHERE vacationId = :id LIMIT 1")
+    Vacation getVacationNow(int id);
 }

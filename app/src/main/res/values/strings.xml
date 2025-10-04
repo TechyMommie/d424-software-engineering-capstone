@@ -18,6 +18,10 @@
     <string name="excursionDelete">Delete Excursion</string>
     <string name="add_date">Add Date</string>
     <string name="excursion">Excursion</string>
-    <string name="Add_Excursion">Add Excursion</string>
+    <string name="Add_Excursion">Add New Excursion</string>
     <string name="vacationDetail">Vacation Details</string>
+    <string name="alert_start_day">Alert on start date</string>
+    <string name="alert_end_day">Alert on end date</string>
+    <string name="alert_excursion">Alert on excursion day</string>
+    <string name="share">Share</string>
 </resources>

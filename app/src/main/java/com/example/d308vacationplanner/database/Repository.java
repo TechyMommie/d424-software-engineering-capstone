@@ -19,12 +19,13 @@ public class Repository {
     private VacationDAO mVacationDAO;
     private LiveData<List<Excursion>> mAllExcursions;
     private LiveData<List<Vacation>> mAllVacations;
+    VacationDatabaseBuilder db;
     private static int NUMBER_OF_THREADS=4;
     //static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
     static final ExecutorService databaseExecutor= Executors.newSingleThreadExecutor();
 
     public Repository(Application application) {
-        VacationDatabaseBuilder db=VacationDatabaseBuilder.getDatabase(application);
+        db = VacationDatabaseBuilder.getDatabase(application);
         mExcursionDAO = db.excursionDAO();
         mVacationDAO = db.vacationDAO();
     }
@@ -58,6 +59,14 @@ public class Repository {
         });
     }
 
+    public int excursionCount(long vacationId){
+        return mExcursionDAO.countByVacation(vacationId);
+    }
+
+    public boolean tryDeleteVacation(long vacationId){
+        return mVacationDAO.deleteIfNoExcursions(vacationId) > 0;
+    }
+
 //Excursions
     public LiveData<List<Excursion>>getmAllExcursions(){
         return mAllExcursions=mExcursionDAO.getAllExcursions();
@@ -89,6 +98,10 @@ public class Repository {
             try{mExcursionDAO.Delete(excursion);}
             catch (Exception ex) { Log.e("DB", "deleteExcursion failed", ex); }
         });
+    }
+
+    public Vacation getVacationByIdSync(int id){
+        return db.vacationDAO().getVacationNow(id);
     }
 
     public void fillVacationIfEmpty() {

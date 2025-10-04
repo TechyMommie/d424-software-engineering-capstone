@@ -14,6 +14,10 @@ import java.util.List;
 
 @Dao
 public interface ExcursionDAO {
+
+    @Query("SELECT COUNT(*) FROM excursions WHERE vacationId = :vacationId")
+    int countByVacation(long vacationId);
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void Insert(Excursion excursion);
 

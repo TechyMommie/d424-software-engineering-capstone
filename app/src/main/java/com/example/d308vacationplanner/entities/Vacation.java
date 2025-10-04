@@ -2,11 +2,6 @@ package com.example.d308vacationplanner.entities;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-import androidx.room.TypeConverter;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 @Entity(tableName = "vacations")
 public class Vacation {

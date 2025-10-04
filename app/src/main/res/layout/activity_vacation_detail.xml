@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#f7f3e9">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.Material3.ActionBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:menu="@menu/menu_vacation_detail"
+        app:title="Vacation Details" />
+
 
     <LinearLayout
         android:id="@+id/linearLayout4"
@@ -14,12 +28,15 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.091">
 
         <LinearLayout
+            android:id="@+id/VDetailLinearLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -36,7 +53,7 @@
                     android:layout_height="wrap_content"
                     android:padding="4sp"
                     android:text="@string/title"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -45,7 +62,7 @@
                     android:layout_height="wrap_content"
                     android:padding="4sp"
                     android:text="@string/hotel"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -54,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:padding="4sp"
                     android:text="@string/startdate"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -63,7 +80,7 @@
                     android:layout_height="wrap_content"
                     android:padding="4sp"
                     android:text="@string/enddate"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -79,7 +96,7 @@
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
                     android:padding="4sp"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold">
 
                 </TextView>
@@ -89,7 +106,7 @@
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
                     android:padding="4sp"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold">
 
                 </TextView>
@@ -99,7 +116,7 @@
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
                     android:padding="4sp"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold">
 
                 </TextView>
@@ -109,7 +126,7 @@
                     android:layout_width="172dp"
                     android:layout_height="match_parent"
                     android:padding="4sp"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
                     android:textStyle="bold">
 
                 </TextView>
@@ -118,23 +135,26 @@
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="325dp"
-        android:layout_height="55dp"
+        android:id="@+id/ButtonLinearLayout"
+        android:layout_width="404dp"
+        android:layout_height="51dp"
+        android:layout_marginTop="8dp"
         android:background="#f7f3e9"
         android:orientation="horizontal"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout4"
-        app:layout_constraintVertical_bias="0.0">
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
 
 
         <Button
             android:id="@+id/btnVacationEdit"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="36dp"
             android:text="@string/vacationEdit"
+            android:textSize="20sp"
             app:layout_constraintEnd_toStartOf="@+id/btnVacationDelete"
             app:layout_constraintHorizontal_bias="0.923"
             app:layout_constraintStart_toStartOf="parent"
@@ -145,8 +165,9 @@
         <Button
             android:id="@+id/btnVacationDelete"
             android:layout_width="wrap_content"
-            android:layout_height="66dp"
+            android:layout_height="wrap_content"
             android:text="@string/vacationDelete"
+            android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="parent"
             tools:layout_editor_absoluteY="341dp">
 
@@ -155,33 +176,43 @@
 
     <LinearLayout
         android:id="@+id/linearLayout6"
-        android:layout_width="411dp"
-        android:layout_height="40dp"
+        android:layout_width="396dp"
+        android:layout_height="39dp"
         android:background="#f7f3e9"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="@+id/vacationeditex_title"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayout5"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="1.0">
 
+        <TextView
+            android:id="@+id/vacationeditex_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="4sp"
+            android:text="Excursions"
+            android:textAlignment="center"
+            android:textSize="25sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/linearLayout5"
-        android:layout_width="412dp"
-        android:layout_height="92dp"
-        android:layout_marginBottom="64dp"
+        android:layout_width="349dp"
+        android:layout_height="154dp"
         android:background="#f7f3e9"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout6">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.756">
 
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/VacationViewExcursionRecyclerView"
-            android:layout_width="match_parent"
+            android:layout_width="372dp"
             android:layout_height="match_parent"
             android:background="#f7f3e9" />
 
@@ -189,45 +220,17 @@
 
     <Button
         android:id="@+id/btnAddExcursion"
-        android:layout_width="155dp"
-        android:layout_height="60dp"
+        android:layout_width="271dp"
+        android:layout_height="61dp"
         android:layout_marginTop="4dp"
         android:text="@string/Add_Excursion"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.164"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout5"
-        app:layout_constraintVertical_bias="0.111">
+        app:layout_constraintVertical_bias="0.19">
 
     </Button>
 
-    <TextView
-        android:id="@+id/vacationDetailHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:padding="4sp"
-        android:text="@string/vacationDetail"
-        android:textAlignment="center"
-        android:textSize="40sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/vacationeditex_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="4sp"
-        android:text="Excursions"
-        android:textAlignment="center"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/vacationDetailHeader" />
 </androidx.constraintlayout.widget.ConstraintLayout>

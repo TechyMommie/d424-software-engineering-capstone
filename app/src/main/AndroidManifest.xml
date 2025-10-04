@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
+        android:name=".Notifications.App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -29,7 +31,8 @@
         <activity
             android:name=".UI.Detail_Vacation"
             android:exported="false"
-            android:label="Vacation Details">
+            android:label="Vacation Details"
+            android:theme="@style/Theme.D308VacationPlanner.NoActionBar" >
         </activity>
         <activity
             android:name=".UI.Edit_Vacation"
@@ -46,7 +49,8 @@
             android:exported="false"
             android:label="Edit Excursion">
         </activity>
-
+        <receiver android:name=".Notifications.VacationAlarmReceiver"
+        android:exported="true"/>
     </application>
 
 </manifest>

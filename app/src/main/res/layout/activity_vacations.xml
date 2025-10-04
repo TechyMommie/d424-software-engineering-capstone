@@ -28,8 +28,8 @@
 
     <LinearLayout
         android:id="@+id/linearLayout"
-        android:layout_width="417dp"
-        android:layout_height="383dp"
+        android:layout_width="399dp"
+        android:layout_height="375dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -37,7 +37,7 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/VacationViewExcursionRecyclerView"
-            android:layout_width="match_parent"
+            android:layout_width="406dp"
             android:layout_height="match_parent"
             android:background="#f7f3e9"
             app:layout_constraintEnd_toEndOf="parent"
