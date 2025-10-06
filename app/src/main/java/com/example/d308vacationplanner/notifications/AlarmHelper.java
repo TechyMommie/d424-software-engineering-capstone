@@ -1,5 +1,5 @@
 // AlarmHelper.java
-package com.example.d308vacationplanner.Notifications;
+package com.example.d308vacationplanner.notifications;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;

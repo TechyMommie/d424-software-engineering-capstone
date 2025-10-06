@@ -1,4 +1,4 @@
-package com.example.d308vacationplanner.Notifications;
+package com.example.d308vacationplanner.notifications;
 
 import android.annotation.SuppressLint;
 import android.app.NotificationChannel;
@@ -30,7 +30,6 @@ public class ExcursionAlarmReceiver extends BroadcastReceiver {
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_HIGH);
 
-        // Unique notify id so multiple can show
         int notifyId = 400000 + Math.max(0, id);
         NotificationManagerCompat.from(context).notify(notifyId, notificationBuilder.build());
     }

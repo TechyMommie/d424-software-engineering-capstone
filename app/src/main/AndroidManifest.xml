@@ -6,7 +6,7 @@
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
-        android:name=".Notifications.App"
+        android:name=".notifications.App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -51,8 +51,8 @@
             android:exported="false"
             android:label="Edit Excursion">
         </activity>
-        <receiver android:name=".Notifications.ExcursionAlarmReceiver" android:exported="true"/>
-        <receiver android:name=".Notifications.VacationAlarmReceiver"  android:exported="true"/>
+        <receiver android:name=".notifications.ExcursionAlarmReceiver" android:exported="true"/>
+        <receiver android:name=".notifications.VacationAlarmReceiver"  android:exported="true"/>
 
     </application>
 

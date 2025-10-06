@@ -29,7 +29,7 @@ public class Repository {
         mVacationDAO = db.vacationDAO();
     }
 
-    //Vacations
+    /// ****** Vacations ******
     public LiveData<List<Vacation>> getmAllVacations(){
             return mVacationDAO.getAllVacations();
     }
@@ -79,7 +79,7 @@ public class Repository {
         return vacation.getVacationId();
     }
 
-//Excursions
+    /// ****** Excursions ******
     public LiveData<List<Excursion>>getmAllExcursions(){
         return mAllExcursions=mExcursionDAO.getAllExcursions();
     }
@@ -124,16 +124,5 @@ public class Repository {
         return db.vacationDAO().getVacationNow(id);
     }
 
-    public void fillVacationIfEmpty() {
-        databaseExecutor.execute(()->{
-                    //Test Code
-                    Vacation item1 = new Vacation("Item1",1,"Hotel1", "2025/11/21" ,"2025/12/3");
-                    Vacation item2 = new Vacation("Item2",2,"Hotel2","2025/11/21" ,"2025/12/3");
-                    Vacation item3 = new Vacation("Item3",3,"Hotel3","2025/11/21" ,"2025/12/3");
-                    mVacationDAO.Insert(item1);
-                    mVacationDAO.Insert(item2);
-                    mVacationDAO.Insert(item3);
-        });
-    }
 
 }

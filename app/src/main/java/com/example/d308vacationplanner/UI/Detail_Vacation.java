@@ -5,21 +5,18 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.LiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.d308vacationplanner.Adapter_Excursion;
-import com.example.d308vacationplanner.Adapter_Vacation;
-import com.example.d308vacationplanner.DateFmt;
+import com.example.d308vacationplanner.adapters.Adapter_Excursion;
+import com.example.d308vacationplanner.adapters.Adapter_Vacation;
+import com.example.d308vacationplanner.helpers.DateFmt;
 import com.example.d308vacationplanner.ExcursionItemClickListener;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
@@ -27,10 +24,8 @@ import com.example.d308vacationplanner.entities.Excursion;
 import com.example.d308vacationplanner.entities.Vacation;
 import com.google.android.material.appbar.MaterialToolbar;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -63,7 +58,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             }
             return false;
         });
-        //setSupportActionBar(topAppBar);
 
         int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
         if (vacationId == -1) {
@@ -126,7 +120,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
                     + " and cannot be deleted. Delete its excursions first."
                     : "This cannot be undone.";
 
-            // Display message.//ASN consider changing the buttons here if has excursions or displaying a different message.
             new AlertDialog.Builder(this)
                     .setTitle("Delete this vacation?")
                     .setMessage(msg)
@@ -173,7 +166,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         startActivity(i);
     }
 
-    //Email Share******************
+    /// ****** Email Share ******
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -207,7 +200,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             startActivity(chooser);
         }
         catch (Exception ex) {
-            // Quick safety net so the app doesn’t hard-crash while you’re wiring things up
             android.util.Log.e("Detail_Vacation", "shareVacation crash", ex);
             Toast.makeText(this, "Couldn’t share: " + ex.getMessage(), Toast.LENGTH_LONG).show();
         }
@@ -230,7 +222,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         String hotel = v.getHotelName();
         if (!isEmpty(hotel)) sb.append("Hotel: ").append(hotel.trim()).append("\n");
 
-        // Handle different possible types for your date fields (Date or String)
         Object s = v.getStartDate();
         Object e = v.getEndDate();
         String sTxt = fmtDate(df, s);
@@ -245,7 +236,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
                 sb.append(" • ").append(orEmpty(ex.getExcursionTitle()));
                 String exDate = fmtDate(df, ex.getDate());
                 if (!isEmpty(exDate)) sb.append(" (").append(exDate).append(")");
-                // If you have location/notes, you can append similarly.
                 sb.append("\n");
             }
         }
@@ -260,14 +250,10 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             if (val instanceof java.util.Date) {
                 return df.format((java.util.Date) val);
             }
-            // If you store dates as Strings already, return them as-is (or parse if you prefer)
             if (val instanceof String) {
                 String s = ((String) val).trim();
                 if (s.isEmpty()) return "";
-                // If you have a project helper like DateFmt.format(Object) you can call it here:
                 return DateFmt.format(s);
-                // return DateFmt.format(val);  // <- if it exists and returns a nice string
-                //return s; // fallback: use the string as-is
             }
             if (val instanceof Long) { // epoch millis case
                 return df.format(new java.util.Date((Long) val));
@@ -279,12 +265,6 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
     private boolean isEmpty(@Nullable String s) { return s == null || s.trim().isEmpty(); }
     private String orEmpty(@Nullable String s) { return s == null ? "" : s; }
 
-    //end Email Share **********************************
-    //ASN
-    public void enterExcursions(View v){
-        Intent intent = new Intent(Detail_Vacation.this,Detail_Excursion.class);
-        startActivity(intent);
-    }
-
+    /// ****** End Email Share *******
 
 }

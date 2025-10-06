@@ -1,7 +1,6 @@
 package com.example.d308vacationplanner.UI;
 import android.Manifest;
 import android.app.DatePickerDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -18,11 +17,11 @@ import android.widget.Toast;
 import android.provider.Settings;
 import android.app.AlarmManager;
 
-import com.example.d308vacationplanner.DateFmt;
+import com.example.d308vacationplanner.helpers.DateFmt;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
-import com.example.d308vacationplanner.Notifications.AlarmHelper;
+import com.example.d308vacationplanner.notifications.AlarmHelper;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Excursion;
@@ -99,13 +98,6 @@ public class Edit_Excursion extends AppCompatActivity {
             return;
         }
 
-        //ASN Testing
-//        if (ensureExactAlarmAllowed()) {
-//            scheduleExcursionTestIn10s();
-//        }
-//       scheduleExcursionTestIn10s();
-
-
         //Sets cancel button and returns to previous screen.
         findViewById(R.id.btnCancelExcursion).setOnClickListener(v->{
             setResult(RESULT_CANCELED);
@@ -113,24 +105,6 @@ public class Edit_Excursion extends AppCompatActivity {
         });
 
     }
-
-    //ASN Remove after testing
-    //TEST==================================================
-//    private void scheduleExcursionTestIn10s() {
-//        int testId = 999999;
-//        String testTitle = "Excursion Test";
-//
-//        Date dateIn10s = new Date(System.currentTimeMillis() + 10_000L);
-//        try {
-//            AlarmHelper.scheduleExcursion(getApplicationContext(), testId, testTitle, dateIn10s);
-//            Toast.makeText(this, "Scheduled test notification for ~10s from now.", Toast.LENGTH_SHORT).show();
-//        } catch (Exception ex) {
-//            Log.e("Edit_Excursion", "Failed to schedule test notification", ex);
-//            Toast.makeText(this, "Failed to schedule test. Check Logcat.", Toast.LENGTH_SHORT).show();
-//        }
-//    }
-
-    //TEST====================================================
 
     ///Attaches date picker to ensure correct date format.
     private void attachDatePicker(EditText field) {
@@ -339,9 +313,8 @@ public class Edit_Excursion extends AppCompatActivity {
         if (android.os.Build.VERSION.SDK_INT >= 31) {
             AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
             if (!am.canScheduleExactAlarms()) {
-                // Explain to the user why you need this, then send them to Settings:
                 Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-                startActivity(i); // returns to your app after the user decision
+                startActivity(i);
                 return false;
             }
         }

@@ -1,4 +1,4 @@
-package com.example.d308vacationplanner;
+package com.example.d308vacationplanner.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,7 +8,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.d308vacationplanner.ExcursionItemClickListener;
+import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.entities.Excursion;
+import com.example.d308vacationplanner.helpers.DateFmt;
 
 import java.util.List;
 
@@ -44,7 +47,6 @@ public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.Vi
 
     @Override
     public int getItemCount(){
-        //Returns the total number of items iin the dataset
         return itemList.size();
     }
 

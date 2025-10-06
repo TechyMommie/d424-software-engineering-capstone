@@ -1,6 +1,5 @@
-package com.example.d308vacationplanner;
+package com.example.d308vacationplanner.adapters;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,7 +8,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.d308vacationplanner.R;
+import com.example.d308vacationplanner.VacationItemClickListener;
 import com.example.d308vacationplanner.entities.Vacation;
+import com.example.d308vacationplanner.helpers.DateFmt;
 
 import java.util.List;
 

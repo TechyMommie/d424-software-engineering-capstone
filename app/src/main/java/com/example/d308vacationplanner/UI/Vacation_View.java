@@ -10,7 +10,7 @@ import androidx.lifecycle.LiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.d308vacationplanner.Adapter_Vacation;
+import com.example.d308vacationplanner.adapters.Adapter_Vacation;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.VacationItemClickListener;
 import com.example.d308vacationplanner.database.Repository;
@@ -19,8 +19,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import kotlin.OverloadResolutionByLambdaReturnType;
 
 public class Vacation_View extends AppCompatActivity  implements VacationItemClickListener {
     RecyclerView recyclerView;
@@ -49,9 +47,6 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
 
         itemVacationList = repository.getmAllVacations();
-        //Fills the vacation table if no data exists
-//        if(vacationAdapter.getItemCount() < 1)
-//            repository.fillVacationIfEmpty();
         repository.getmAllVacations().observe(this,vacation -> {
             if(vacation == null)return;
             vacationAdapter.setData(vacation);
@@ -77,7 +72,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
     @Override
     protected void onResume(){
-        //Refresh list when returning.
+        //Refreshes list when returning.
         super.onResume();
     }
 }

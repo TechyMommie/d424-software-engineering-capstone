@@ -3,8 +3,6 @@ package com.example.d308vacationplanner.UI;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -13,13 +11,10 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Date;
-
-import com.example.d308vacationplanner.DateFmt;
+import com.example.d308vacationplanner.helpers.DateFmt;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Excursion;
-import com.google.android.material.appbar.MaterialToolbar;
 
 public class Detail_Excursion extends AppCompatActivity {
     private TextView title,date;

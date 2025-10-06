@@ -19,8 +19,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.app.ActivityCompat;
 
-import com.example.d308vacationplanner.DateFmt;
-import com.example.d308vacationplanner.Notifications.AlarmHelper;
+import com.example.d308vacationplanner.helpers.DateFmt;
+import com.example.d308vacationplanner.notifications.AlarmHelper;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Vacation;
@@ -48,21 +48,6 @@ public class Edit_Vacation extends AppCompatActivity {
         Log.d("Edit", "Edit_Vacation onCreate()");
         setContentView(R.layout.activity_vacation_detail_edit);
         ensureNotificationPermission();
-
-//        //**********************************************************************************************Test
-//        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
-//            if (ContextCompat.checkSelfPermission(
-//                    this,
-//                    Manifest.permission.POST_NOTIFICATIONS
-//                    ) != PackageManager.PERMISSION_GRANTED){
-//        ActivityCompat.requestPermissions(
-//            this,
-//            new String[]{Manifest.permission.POST_NOTIFICATIONS},
-//            1
-//    );
-//      //**********************************************************************************************Test
-//    }
-//}
 
         repository = new Repository(getApplication());
 
@@ -103,10 +88,6 @@ public class Edit_Vacation extends AppCompatActivity {
           setTitle("New Vacation");
           findViewById(R.id.btnSaveVacation).setOnClickListener(v-> saveNewVacation());
         }
-
-//        if(ensureExactAlarmAllowed()){
-//           testVacationEndIn10s();
-//        }
 
         ///Cancel edits.
         findViewById(R.id.btnCancel).setOnClickListener(v->{
@@ -152,16 +133,13 @@ public class Edit_Vacation extends AppCompatActivity {
         if (!end.after(start)) { txtEnd.setError("End date must be AFTER start date"); return; }
 
         Executors.newSingleThreadExecutor().execute(() -> {
-            // Insert and get real ID (make sure your DAO returns long)
             Vacation vNew = new Vacation(title, 0, hotel, DateFmt.format(start), DateFmt.format(end));
             long newId = repository.insertVacationReturnId(vNew);
             int vacId  = (int)newId;
 
-            // Optional: normalize fire time
             Date startAt9 = atNineAmLocal(vNew.getStartDate());
             Date endAt9   = atNineAmLocal(vNew.getEndDate());
 
-            // Schedule only if switches are on (permission gating inside your helper)
             scheduleVacationAlarmsIfPermitted(vacId, title, startAt9, alertStart, endAt9, alertEnd);
 
             runOnUiThread(this::finish);
@@ -193,7 +171,6 @@ public class Edit_Vacation extends AppCompatActivity {
             existingVacation.setEndDate(DateFmt.format(end));
             repository.updateVacation(existingVacation);
 
-            //ASN
             Date startAt9 = atNineAmLocal(existingVacation.getStartDate());
             Date endAt9   = atNineAmLocal(existingVacation.getEndDate());
 
@@ -213,18 +190,6 @@ public class Edit_Vacation extends AppCompatActivity {
         });
     }
 
-    //ASN
-    private boolean validateVacationDates(Date start, Date end){
-        if(start == null || end == null){
-            Toast.makeText(this, "Please select both a start and end date.", Toast.LENGTH_SHORT).show();
-            return false;
-        }
-        if(!end.after(start)){
-            Toast.makeText(this,"End date must be after start date.", Toast.LENGTH_LONG).show();
-            return false;
-        }
-        return true;
-    }
     /// ****** Notifications Code ******
 
     private void ensureNotificationPermission() {
@@ -316,27 +281,5 @@ public class Edit_Vacation extends AppCompatActivity {
     }
 
     /// ****** End Notifications Code ******
-
-//ASN Remove after testing
-//    //Used to test if Notifications are going through.
-//    private void testVacationEndIn10s() {
-//        int testId = 999999;
-//        String testTitle = "Vacation Test";
-//        if (Build.VERSION.SDK_INT >= 33 &&
-//                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-//                        PackageManager.PERMISSION_GRANTED) {
-//            // ask first or just return
-//            return;
-//        }
-//        if (Build.VERSION.SDK_INT >= 31) {
-//            AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
-//            if (!am.canScheduleExactAlarms()) {
-//                startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
-//                return;
-//            }
-//        }
-//        AlarmHelper.scheduleVacationEnd(getApplicationContext(), testId, testTitle,
-//                new Date(System.currentTimeMillis() + 10_000L));
-//    }
 
 }
