@@ -1,86 +1,44 @@
 package com.example.d308vacationplanner.Notifications;
 
-import android.Manifest;
-import android.app.PendingIntent;
+import android.annotation.SuppressLint;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
 
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.example.d308vacationplanner.R;
-import com.example.d308vacationplanner.UI.Detail_Vacation;
+
 
 public class VacationAlarmReceiver extends BroadcastReceiver {
-    public static final String EXTRA_TITLE = "title";
-    public static final String EXTRA_MESSAGE = "message";
-    public static final String EXTRA_NOTIFICATION_ID = "notificationId";
+    @SuppressLint("MissingPermission")
+    @Override public void onReceive(Context context, Intent intent) {
+        String action = intent.getAction();
+        int vacationId = intent.getIntExtra("vacationId", -1);
+        String title = intent.getStringExtra("title");
 
-    @Override
-    public void onReceive(Context context, Intent intent){
-        String title = intent.getStringExtra(EXTRA_TITLE);
-        String message = intent.getStringExtra(EXTRA_MESSAGE);
-        int notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, (int)System.currentTimeMillis());
-
-        String notificationTitle;
-        String notificationText;
-
-        if(title == null)title = "Reminder";
-        if(message == null) message = "";
-
-        if("VACATION_START".equals(message))
-        {
-            notificationTitle = "Vacation starting";
-            notificationText = title + " is starting today.";
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel ch = new NotificationChannel(
+                    "vacations", "Vacation Alerts", NotificationManager.IMPORTANCE_HIGH);
+            context.getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }
-            else if("VACATION_END".equals(message))
-            {
-                notificationTitle = "Vacation ending";
-                notificationText = title + " is ending today.";
-            }
-                else//Excursion
-                {
-                    notificationTitle = "Excursion today";
-                    notificationText  = title + " is scheduled for today.";
-                }
 
-        PendingIntent contentPI = PendingIntent.getActivity(
-                context, notificationId, new Intent(context, com.example.d308vacationplanner.UI.Detail_Vacation.class),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String content = "Vacation: " + (title == null ? "(no title)" : title);
+        if ("VACATION_START".equals(action)) content += " starts today!";
+        if ("VACATION_END".equals(action))   content += " ends today.";
 
-//        Intent open = new Intent(context, Detail_Vacation.class);
-//        PendingIntent contentPI = PendingIntent.getActivity(
-//                context,
-//                notificationId,
-//                open,
-//                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-//        );
+        NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(context, "vacations")
+                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setContentTitle("Vacation reminder")
+                .setContentText(content)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_HIGH);
 
-        NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(context, App.CH_VACATIONS)
-                .setSmallIcon(R.drawable.ic_stat_name)
-                .setContentTitle(title)
-                .setContentText(message)
-                .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
-                .setContentIntent(contentPI)
-                .setAutoCancel(true);
-                //.setPriority(NotificationCompat.PRIORITY_DEFAULT);
-
-        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            // TODO: Consider calling
-            //    ActivityCompat#requestPermissions
-            // here to request the missing permissions, and then overriding
-            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-            //                                          int[] grantResults)
-            // to handle the case where the user grants the permission. See the documentation
-            // for ActivityCompat#requestPermissions for more details.
-            return;
-        }
-        NotificationManagerCompat.from(context).notify(notificationId, notificationBuilder.build());
-
+        // use different notify ids so both can appear
+        int notifyId = "VACATION_START".equals(action) ? (300000 + vacationId) : (310000 + vacationId);
+        NotificationManagerCompat.from(context).notify(notifyId, notificationBuilder.build());
     }
-
 }

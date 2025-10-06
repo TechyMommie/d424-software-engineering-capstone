@@ -7,22 +7,13 @@
 
     <LinearLayout
         android:id="@+id/linearLayout4"
-        android:layout_width="406dp"
-        android:layout_height="271dp"
+        android:layout_width="389dp"
+        android:layout_height="242dp"
+        android:layout_marginTop="56dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:id="@+id/vacationedit_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="4sp"
-            android:text="@string/vacationEdit"
-            android:textAlignment="center"
-            android:textSize="30sp"
-            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -144,7 +135,7 @@
         app:layout_constraintHorizontal_bias="0.482"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout4"
-        app:layout_constraintVertical_bias="0.294">
+        app:layout_constraintVertical_bias="0.525">
 
         <Space
             android:layout_width="27dp"
@@ -189,12 +180,13 @@
         android:layout_height="56dp"
         android:layout_marginTop="32dp"
         android:text="@string/alert_start_day"
+        android:checked="false"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout7"
         app:layout_constraintEnd_toStartOf="@+id/swAlertEnd"
-        app:layout_constraintHorizontal_bias="0.727"
+        app:layout_constraintHorizontal_bias="0.538"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout4"
-        app:layout_constraintVertical_bias="0.0">
+        app:layout_constraintVertical_bias="0.533">
 
     </androidx.appcompat.widget.SwitchCompat>
 
@@ -203,12 +195,13 @@
         android:layout_width="177dp"
         android:layout_height="56dp"
         android:layout_marginTop="32dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginEnd="8dp"
         android:text="@string/alert_end_day"
+        android:checked="false"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout7"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout4"
-        app:layout_constraintVertical_bias="0.0">
+        app:layout_constraintVertical_bias="0.533">
 
     </androidx.appcompat.widget.SwitchCompat>
 

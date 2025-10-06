@@ -19,6 +19,7 @@ import com.example.d308vacationplanner.DateFmt;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
 import com.example.d308vacationplanner.entities.Excursion;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class Detail_Excursion extends AppCompatActivity {
     private TextView title,date;

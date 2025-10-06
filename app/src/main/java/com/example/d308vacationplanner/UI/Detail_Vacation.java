@@ -53,6 +53,8 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         setContentView(R.layout.activity_vacation_detail);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.getMenu().clear();
+        toolbar.inflateMenu(R.menu.menu_vacation_detail);
 
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_share) {
@@ -172,6 +174,13 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
     }
 
     //Email Share******************
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_vacation_detail, menu);
+        return true;
+    }
+
     private void shareVacation(){
         Vacation v = currentVacation;
         try {

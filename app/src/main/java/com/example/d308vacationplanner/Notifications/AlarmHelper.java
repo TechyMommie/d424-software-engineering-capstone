@@ -1,3 +1,4 @@
+// AlarmHelper.java
 package com.example.d308vacationplanner.Notifications;
 
 import android.app.AlarmManager;
@@ -6,82 +7,170 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 
-import java.util.Calendar;
 import java.util.Date;
 
-public class AlarmHelper {
+public final class AlarmHelper {
+    private AlarmHelper() {}
+    private static int rcExcursion(int excursionId)     { return 100000 + excursionId; }
+    private static int rcVacationStart(int vacationId)  { return 200000 + vacationId; }
+    private static int rcVacationEnd(int vacationId)    { return 210000 + vacationId; }
 
 
-    private static PendingIntent buildPI(Context ctx, int req, String kind, String itemTitle) {
-        Intent i = new Intent(ctx, VacationAlarmReceiver.class)
-                .putExtra(VacationAlarmReceiver.EXTRA_MESSAGE,  kind)
-                .putExtra(VacationAlarmReceiver.EXTRA_TITLE, itemTitle)
-                .putExtra(VacationAlarmReceiver.EXTRA_NOTIFICATION_ID,   req);
-        return PendingIntent.getBroadcast(ctx, req, i,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    private static boolean dueNow(long whenMillis){
+        long now = System.currentTimeMillis();
+        return whenMillis <= now + 1500L;
     }
 
 
-    public static void scheduleVacationStart(Context context, int vacationId, String vacationTitle, Date start) {
-        long when = normalizeToNineAM(start.getTime());
-        int req   = vacationId * 10 + 1;
-        setExact(context, when, buildPI(context, req, "VACATION_START", vacationTitle));
-    }
+    /// ****** Excursions *******
+    public static void scheduleExcursion(Context context, int excursionId, String title, Date when) {
+        if (excursionId <= 0 || when == null)
+            return;
+        long time = when.getTime();
+        if(dueNow(time)){
+            fireExcursionNow(context, excursionId, title);
+            return;
+        }
 
-    public static void scheduleVacationEnd(Context context, int vacationId, String vacationTitle, Date end) {
-        long when = normalizeToNineAM(end.getTime());
-        int req   = vacationId * 10 + 2;
-        setExact(context, when, buildPI(context, req, "VACATION_END", vacationTitle));
-    }
-
-    public static void scheduleExcursion(Context context, int excursionId, String excursionTitle, Date date) {
-        long when = normalizeToNineAM(date.getTime());
-        int req   = excursionId * 1000 + 7;
-        setExact(context, when, buildPI(context, req, "EXCURSION", excursionTitle));
-    }
-
-    private static void setExact(Context context, long whenMillis, PendingIntent pi){
-        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if(am == null)
+        if (!canScheduleExact(context))
             return;
 
-        if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M){
-            am.setExact(AlarmManager.RTC_WAKEUP, whenMillis, pi);
+        Intent intent = new Intent(context, ExcursionAlarmReceiver.class)
+                .setAction("EXCURSION_ALERT")
+                .putExtra("excursionId", excursionId)
+                .putExtra("title", title);
+
+        PendingIntent pIntent = PendingIntent.getBroadcast(
+                context,
+                rcExcursion(excursionId),
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        scheduleExact(context, when.getTime(), pIntent);
+    }
+
+    public static void cancelExcursion(Context ctx, int excursionId) {
+        Intent i = new Intent(ctx, ExcursionAlarmReceiver.class).setAction("EXCURSION_ALERT");
+        PendingIntent pi = PendingIntent.getBroadcast(
+                ctx, rcExcursion(excursionId), i,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (pi != null) {
+            AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            am.cancel(pi);
+            pi.cancel();
         }
-        else{
-            am.setExact(AlarmManager.RTC_WAKEUP,whenMillis,pi);
+    }
+
+    private static void fireExcursionNow(Context context, int excursionId, String title){
+        Intent i = new Intent(context, ExcursionAlarmReceiver.class)
+                .setAction("EXCURSION_ALERT")
+                .putExtra("excursionId", excursionId)
+                .putExtra("title", title);
+        context.sendBroadcast(i);
+    }
+
+    /// ****** End Excursion ******
+
+    /// ****** Vacations *******
+    public static void scheduleVacationStart(Context context, int vacationId, String title, Date when) {
+        if(vacationId <= 0 || when == null)
+            return;
+        long time = when.getTime();
+        if(dueNow(time)){
+            fireVacationNow(context, vacationId, title, true);
+            return;
+        }
+
+        if(!canScheduleExact(context))
+            return;
+
+        scheduleVacation(context, vacationId, title, when, true);
+    }
+
+    public static void scheduleVacationEnd(Context context, int vacationId, String title, Date when) {
+        if(vacationId <= 0 || when == null)
+            return;
+        long time = when.getTime();
+        if(dueNow(time)){
+            fireVacationNow(context, vacationId, title, false);
+            return;
+        }
+        if(!canScheduleExact(context))
+            return;
+        scheduleVacation(context, vacationId, title, when, false);
+    }
+
+    public static void cancelVacationStart(Context context, int vacationId) {
+        cancelVacation(context, vacationId, true);
+    }
+    public static void cancelVacationEnd(Context context, int vacationId) {
+        cancelVacation(context, vacationId, false);
+    }
+
+    private static void scheduleVacation(Context context, int vacationId, String title, Date when, boolean isStart) {
+        if (vacationId <= 0 || when == null) return;
+        if (!canScheduleExact(context)) return;
+
+        String action = isStart ? "VACATION_START" : "VACATION_END";
+        int rc = isStart ? rcVacationStart(vacationId) : rcVacationEnd(vacationId);
+
+        Intent intent = new Intent(context, VacationAlarmReceiver.class)
+                .setAction(action)
+                .putExtra("vacationId", vacationId)
+                .putExtra("title", title);
+
+        PendingIntent pIntent = PendingIntent.getBroadcast(
+                context,
+                rc,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        scheduleExact(context, when.getTime(), pIntent);
+    }
+
+    private static void cancelVacation(Context context, int vacationId, boolean start) {
+        String action = start ? "VACATION_START" : "VACATION_END";
+        int rc = start ? rcVacationStart(vacationId) : rcVacationEnd(vacationId);
+
+        Intent i = new Intent(context, VacationAlarmReceiver.class).setAction(action);
+        PendingIntent pi = PendingIntent.getBroadcast(
+                context, rc, i,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (pi != null) {
+            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            am.cancel(pi);
+            pi.cancel();
         }
     }
 
-    private static long normalizeToNineAM(long millis){
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(millis);
-        c.set(Calendar.HOUR_OF_DAY,9);
-        c.set(Calendar.MINUTE, 0);
-        c.set(Calendar.SECOND, 0);
-        c.set(Calendar.MILLISECOND, 0);
-        return c.getTimeInMillis();
-    }
-
-    public static void cancelVacationStart(Context context, int vacationId){
-            int req = vacationId * 10 + 1;
-            PendingIntent pi = buildPI(context, req, "", "");
+    private static boolean canScheduleExact(Context context) {
+        if (Build.VERSION.SDK_INT >= 31) {
             AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-            if (am != null) am.cancel(pi);
+            return am.canScheduleExactAlarms();
+        }
+        return true;
     }
 
-    public static void cancelVacationEnd(Context context, int vacationId){
-            int req = vacationId * 10 + 2;
-            PendingIntent pi = buildPI(context, req, "", "");
-            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-            if (am != null) am.cancel(pi);
+    private static void scheduleExact(Context context, long triggerAtMillis, PendingIntent pi) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (Build.VERSION.SDK_INT >= 23) {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+        } else {
+            am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+        }
     }
 
-    public static void cancelExcursion(Context context, int excursionId){
-            int req = excursionId * 1000 + 7;
-            PendingIntent pi = buildPI(context, req, "", "");
-            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-            if (am != null) am.cancel(pi);
+    private static void fireVacationNow(Context context, int vacationId, String title, boolean isStart){
+        String action = isStart ? "VACATION_START" : "VACATION_END";
+        Intent i = new Intent(context, VacationAlarmReceiver.class)
+                .setAction(action)
+                .putExtra("vacationId", vacationId)
+                .putExtra("title",title);
+        context.sendBroadcast(i);
     }
-
+    /// ****** End Vacations *******
 }

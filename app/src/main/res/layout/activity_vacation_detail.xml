@@ -22,8 +22,8 @@
 
     <LinearLayout
         android:id="@+id/linearLayout4"
-        android:layout_width="405dp"
-        android:layout_height="211dp"
+        android:layout_width="409dp"
+        android:layout_height="245dp"
         android:background="#f7f3e9"
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
@@ -50,7 +50,7 @@
                 <TextView
                     android:id="@+id/vacationDetailTitle_lbl"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:padding="4sp"
                     android:text="@string/title"
                     android:textSize="20sp"
@@ -59,7 +59,7 @@
                 <TextView
                     android:id="@+id/vacationDetailHotel_lbl"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:padding="4sp"
                     android:text="@string/hotel"
                     android:textSize="20sp"
@@ -68,16 +68,20 @@
                 <TextView
                     android:id="@+id/vacationDetailStart_lbl"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:padding="4sp"
                     android:text="@string/startdate"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="16dp" />
+
                 <TextView
                     android:id="@+id/vacationDetailEnd_lbl"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="49dp"
                     android:padding="4sp"
                     android:text="@string/enddate"
                     android:textSize="20sp"
@@ -85,16 +89,16 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="253dp"
-                android:layout_height="wrap_content"
+                android:layout_width="263dp"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:paddingStart="10sp"
                 android:paddingEnd="5sp">
 
                 <TextView
                     android:id="@+id/title_txt"
-                    android:layout_width="172dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="252dp"
+                    android:layout_height="53dp"
                     android:padding="4sp"
                     android:textSize="20sp"
                     android:textStyle="bold">
@@ -103,8 +107,8 @@
 
                 <TextView
                     android:id="@+id/hotel_txt"
-                    android:layout_width="172dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="253dp"
+                    android:layout_height="48dp"
                     android:padding="4sp"
                     android:textSize="20sp"
                     android:textStyle="bold">
@@ -113,8 +117,8 @@
 
                 <TextView
                     android:id="@+id/start_txt"
-                    android:layout_width="172dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="263dp"
+                    android:layout_height="57dp"
                     android:padding="4sp"
                     android:textSize="20sp"
                     android:textStyle="bold">
@@ -123,8 +127,8 @@
 
                 <TextView
                     android:id="@+id/end_txt"
-                    android:layout_width="172dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="252dp"
+                    android:layout_height="52dp"
                     android:padding="4sp"
                     android:textSize="20sp"
                     android:textStyle="bold">

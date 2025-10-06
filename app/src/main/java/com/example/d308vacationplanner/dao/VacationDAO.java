@@ -25,6 +25,9 @@ public interface VacationDAO {
     @Delete
     void Delete(Vacation vacation);
 
+    @Query("SELECT COUNT(*) FROM vacations WHERE vacationId = :vacationId")
+    int countByVacation(long vacationId);
+
     @Query("SELECT * FROM vacations ORDER BY startDate ASC")
     LiveData<List<Vacation>> getAllVacations();
 

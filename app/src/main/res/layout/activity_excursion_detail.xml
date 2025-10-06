@@ -7,26 +7,18 @@
 
     <LinearLayout
         android:id="@+id/linearLayout"
-        android:layout_width="412dp"
-        android:layout_height="282dp"
+        android:layout_width="382dp"
+        android:layout_height="202dp"
+        android:layout_marginTop="64dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.482"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/excursion_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="4sp"
-            android:text="@string/excursion"
-            android:textAlignment="center"
-            android:textSize="30sp"
-            android:textStyle="bold" />
-
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="208dp"
+            android:layout_width="375dp"
+            android:layout_height="189dp"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -87,15 +79,15 @@
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="405dp"
-        android:layout_height="78dp"
+        android:layout_width="386dp"
+        android:layout_height="72dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintHorizontal_bias="0.48"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout"
-        app:layout_constraintVertical_bias="0.19">
+        app:layout_constraintVertical_bias="0.094">
 
         <Button
             android:id="@+id/btnExcursionEdit"

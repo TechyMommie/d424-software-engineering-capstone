@@ -45,9 +45,13 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
         recyclerView.setAdapter(vacationAdapter);
         repository = new Repository(getApplication());
-        repository.fillVacationIfEmpty();
+
+
 
         itemVacationList = repository.getmAllVacations();
+        //Fills the vacation table if no data exists
+//        if(vacationAdapter.getItemCount() < 1)
+//            repository.fillVacationIfEmpty();
         repository.getmAllVacations().observe(this,vacation -> {
             if(vacation == null)return;
             vacationAdapter.setData(vacation);

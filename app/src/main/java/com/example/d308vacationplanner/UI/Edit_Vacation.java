@@ -10,25 +10,19 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.util.Log;
 import android.widget.EditText;
-import android.widget.Switch;
-import android.widget.TextView;
 import android.widget.Toast;
 import android.Manifest;
 
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContract;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 import com.example.d308vacationplanner.DateFmt;
-//import com.example.d308vacationplanner.Manifest;
 import com.example.d308vacationplanner.Notifications.AlarmHelper;
 import com.example.d308vacationplanner.R;
 import com.example.d308vacationplanner.database.Repository;
-import com.example.d308vacationplanner.entities.Excursion;
 import com.example.d308vacationplanner.entities.Vacation;
 
 import java.util.Calendar;
@@ -44,40 +38,9 @@ public class Edit_Vacation extends AppCompatActivity {
     private int pendingVacationId;
     private String pendingTitle;
     private Date pendingStart, pendingEnd;
+    private Vacation existingVacation;
     private boolean isPendingStartEnabled, isPendingEndEnabled;
 
-
-    private final ActivityResultLauncher<String> notificationPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (!granted) {
-                    schedulePendingAlertIfExist();
-                }
-            });
-
-    private void ensureNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= 33 &&
-                ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-        } else {
-            schedulePendingAlertIfExist();
-        }
-    }
-
-    private void schedulePendingAlertIfExist(){
-        if(isPendingStartEnabled)
-            AlarmHelper.scheduleVacationStart(this,pendingVacationId, pendingTitle, pendingStart);
-        if(isPendingEndEnabled)
-            AlarmHelper.scheduleVacationEnd(this, pendingVacationId,pendingTitle, pendingEnd);
-    }
-
-
-//
-//    private  void openNoticationSetting(){
-//        Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-//                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
-//        startActivity(intent);
-//    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState){
@@ -86,38 +49,26 @@ public class Edit_Vacation extends AppCompatActivity {
         setContentView(R.layout.activity_vacation_detail_edit);
         ensureNotificationPermission();
 
-        //**********************************************************************************************Test
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
-            if (ContextCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.POST_NOTIFICATIONS
-                    ) != PackageManager.PERMISSION_GRANTED){
-        ActivityCompat.requestPermissions(
-            this,
-            new String[]{Manifest.permission.POST_NOTIFICATIONS},
-            1
-    );
-      //**********************************************************************************************Test
-    }
-}
+//        //**********************************************************************************************Test
+//        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+//            if (ContextCompat.checkSelfPermission(
+//                    this,
+//                    Manifest.permission.POST_NOTIFICATIONS
+//                    ) != PackageManager.PERMISSION_GRANTED){
+//        ActivityCompat.requestPermissions(
+//            this,
+//            new String[]{Manifest.permission.POST_NOTIFICATIONS},
+//            1
+//    );
+//      //**********************************************************************************************Test
+//    }
+//}
 
         repository = new Repository(getApplication());
 
-        //int excursionId = getIntent().getIntExtra(Detail_Excursion.EXTRA_EXCURSION_ID, -1);//ASN
         int vacationId = getIntent().getIntExtra(Detail_Vacation.EXTRA_VACATION_ID, -1);
-        TextView header = findViewById(R.id.vacationedit_title);
 
-        if (vacationId == -1) {
-            // New excursion
-            setTitle("New Vacation");
-            header.setText("New Vacation");
-        } else {
-            // Editing existing excursion
-            setTitle("Edit Vacation");
-            header.setText("Edit Vacation");
-        }
-
-        //Bind text editors.
+        ///Bind text editors.
         txtTitle = findViewById(R.id.title_edittext);
         txtHotel = findViewById(R.id.hotel_editext);
         txtStart = findViewById(R.id.start_editext);
@@ -125,108 +76,46 @@ public class Edit_Vacation extends AppCompatActivity {
         swAlertStart = findViewById(R.id.swAlertStart);
         swAlertEnd = findViewById(R.id.swAlertEnd);
 
+        swAlertStart.setOnCheckedChangeListener((btn, isChecked) ->
+                Log.d("Edit_Vacation", "swAlertStart toggled: " + isChecked));
+        swAlertEnd.setOnCheckedChangeListener((btn, isChecked) ->
+                Log.d("Edit_Vacation", "swAlertEnd toggled: " + isChecked));
 
         attachDatePicker(txtStart);
         attachDatePicker(txtEnd);
 
-        //If a vacation exist, load the data.
-        if(vacationId != -1)
-        {
-            repository.getVacation(vacationId).observe(this, v->{
-                if(v == null)return;
-                //Bind data to text editors
+        ///If a vacation exist, load the data.
+        if(vacationId != -1) {
+            setTitle("Edit Vacation");
+            repository.getVacation(vacationId).observe(this, v -> {
+                if (v == null) return;
+                existingVacation = v;
+
                 txtTitle.setText(v.getVacationTitle());
                 txtHotel.setText(v.getHotelName());
                 txtStart.setText(v.getStartDate());
                 txtEnd.setText(v.getEndDate());
             });
-
-            //Set save button click for edited vacations.
-            findViewById(R.id.btnSaveVacation).setOnClickListener(v->{
-                String title = txtTitle.getText().toString().trim();
-                String hotel = txtHotel.getText().toString().trim();
-                Date start = DateFmt.parseStrict(txtStart.getText().toString());
-                Date end = DateFmt.parseStrict(txtEnd.getText().toString());
-
-                if (start == null) { txtStart.setError("Use " + DateFmt.PATTERN); return; }
-                if (end == null)   { txtEnd.setError("Use " + DateFmt.PATTERN); return; }
-                if (!end.after(start)) { txtEnd.setError("End date must be AFTER start date"); return; }
-
-                //Save data changes to row in vacation table.
-                repository.getVacation(vacationId).observe(this,va->{
-                    if(va == null)return;
-                    va.setVacationTitle(title);
-                    va.setHotelName(hotel);
-                    va.setStartDate(DateFmt.format(start));
-                    va.setEndDate(DateFmt.format(end));
-                    Executors.newSingleThreadExecutor().execute(()->{
-                        repository.updateVacation(va);
-                        AlarmHelper.scheduleVacationStart(this, vacationId, title, start);
-                        AlarmHelper.scheduleVacationEnd(this, vacationId, title, end);
-                        runOnUiThread(this::finish);
-                    });
-
-
-                });
-            });
-            return;
+            findViewById(R.id.btnSaveVacation).setOnClickListener(v-> saveEditedVacation(vacationId));
         }
-        else{
-            //Save data/ insert new row into the vacation table.
-            findViewById(R.id.btnSaveVacation).setOnClickListener(e -> {
-                String title = txtTitle.getText().toString().trim();
-                String hotel = txtHotel.getText().toString().trim();
-                Date start = DateFmt.parseStrict(txtStart.getText().toString());
-                Date end = DateFmt.parseStrict(txtEnd.getText().toString());
-                boolean alertStart = swAlertStart.isChecked();
-                boolean alertEnd = swAlertEnd.isChecked();
-
-                if (start == null) { txtStart.setError("Use " + DateFmt.PATTERN); return; }
-                if (end == null)   { txtEnd.setError("Use " + DateFmt.PATTERN); return; }
-                //if valid then save
-                if(validateVacationDates(start, end)){
-                    Vacation v = new Vacation(
-                            title,
-                            0,
-                            hotel,
-                            DateFmt.format(start),
-                            DateFmt.format(end)
-                    );
-                    repository.insertVacation(v);
-                    finish();
-                }
-
-                pendingVacationId   = vacationId;
-                pendingTitle        = title;
-                pendingStart        = start;
-                pendingEnd          = end;
-                isPendingStartEnabled = swAlertStart.isChecked();
-                isPendingEndEnabled   = swAlertEnd.isChecked();
-
-                ensureNotificationPermission();
-
-
-
-                //runOnUiThread(()-> ensureNotificationPermission());
-
-                if(alertStart){
-                    AlarmHelper.scheduleVacationStart(Edit_Vacation.this, vacationId, title, start);
-                }
-                if(alertEnd){
-                    AlarmHelper.scheduleVacationStart(Edit_Vacation.this, vacationId, title, end);
-                }
-
-            });
+        else
+        {
+          setTitle("New Vacation");
+          findViewById(R.id.btnSaveVacation).setOnClickListener(v-> saveNewVacation());
         }
 
-        //Cancel edits.
+//        if(ensureExactAlarmAllowed()){
+//           testVacationEndIn10s();
+//        }
+
+        ///Cancel edits.
         findViewById(R.id.btnCancel).setOnClickListener(v->{
             setResult(RESULT_CANCELED);
             finish();
         });
-
     }
 
+    ///Attaches date picker to ensure correct date format.
     private void attachDatePicker(EditText field) {
         field.setInputType(InputType.TYPE_NULL);
         field.setFocusable(false);
@@ -249,6 +138,82 @@ public class Edit_Vacation extends AppCompatActivity {
         });
     }
 
+    ///Saves a new vacation.
+    private void saveNewVacation(){
+        String title = txtTitle.getText().toString().trim();
+        String hotel = txtHotel.getText().toString().trim();
+        Date start   = DateFmt.parseStrict(txtStart.getText().toString());
+        Date end     = DateFmt.parseStrict(txtEnd.getText().toString());
+        boolean alertStart = swAlertStart.isChecked();
+        boolean alertEnd   = swAlertEnd.isChecked();
+
+        if (start == null) { txtStart.setError("Use " + DateFmt.PATTERN); return; }
+        if (end == null)   { txtEnd.setError("Use " + DateFmt.PATTERN);   return; }
+        if (!end.after(start)) { txtEnd.setError("End date must be AFTER start date"); return; }
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            // Insert and get real ID (make sure your DAO returns long)
+            Vacation vNew = new Vacation(title, 0, hotel, DateFmt.format(start), DateFmt.format(end));
+            long newId = repository.insertVacationReturnId(vNew);
+            int vacId  = (int)newId;
+
+            // Optional: normalize fire time
+            Date startAt9 = atNineAmLocal(vNew.getStartDate());
+            Date endAt9   = atNineAmLocal(vNew.getEndDate());
+
+            // Schedule only if switches are on (permission gating inside your helper)
+            scheduleVacationAlarmsIfPermitted(vacId, title, startAt9, alertStart, endAt9, alertEnd);
+
+            runOnUiThread(this::finish);
+        });
+    }
+
+    ///Saves changes to an existing vacation.
+    private void saveEditedVacation(int vacationId) {
+        String title = txtTitle.getText().toString().trim();
+        String hotel = txtHotel.getText().toString().trim();
+        Date start   = DateFmt.parseStrict(txtStart.getText().toString());
+        Date end     = DateFmt.parseStrict(txtEnd.getText().toString());
+        boolean alertStart = swAlertStart.isChecked();
+        boolean alertEnd   = swAlertEnd.isChecked();
+
+        if (start == null) { txtStart.setError("Use " + DateFmt.PATTERN); return; }
+        if (end == null)   { txtEnd.setError("Use " + DateFmt.PATTERN);   return; }
+        if (!end.after(start)) { txtEnd.setError("End date must be AFTER start date"); return; }
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            if (existingVacation == null) {
+                runOnUiThread(() -> Toast.makeText(this, "Vacation not found.", Toast.LENGTH_SHORT).show());
+                return;
+            }
+
+            existingVacation.setVacationTitle(title);
+            existingVacation.setHotelName(hotel);
+            existingVacation.setStartDate(DateFmt.format(start));
+            existingVacation.setEndDate(DateFmt.format(end));
+            repository.updateVacation(existingVacation);
+
+            //ASN
+            Date startAt9 = atNineAmLocal(existingVacation.getStartDate());
+            Date endAt9   = atNineAmLocal(existingVacation.getEndDate());
+
+            // Cancel old alarms, then reschedule based on switches
+            AlarmHelper.cancelVacationStart(getApplicationContext(), vacationId);
+            AlarmHelper.cancelVacationEnd(getApplicationContext(),   vacationId);
+
+            scheduleVacationAlarmsIfPermitted(
+                    vacationId,
+                    title,
+                    startAt9,
+                    alertStart,
+                    endAt9,
+                    alertEnd);
+
+            runOnUiThread(this::finish);
+        });
+    }
+
+    //ASN
     private boolean validateVacationDates(Date start, Date end){
         if(start == null || end == null){
             Toast.makeText(this, "Please select both a start and end date.", Toast.LENGTH_SHORT).show();
@@ -260,4 +225,118 @@ public class Edit_Vacation extends AppCompatActivity {
         }
         return true;
     }
+    /// ****** Notifications Code ******
+
+    private void ensureNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+                ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            schedulePendingAlertIfExist();
+        }
+    }
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (!granted) {
+                    schedulePendingAlertIfExist();
+                }
+            });
+
+    private void schedulePendingAlertIfExist(){
+        if(isPendingStartEnabled)
+            AlarmHelper.scheduleVacationStart(this,pendingVacationId, pendingTitle, pendingStart);
+        if(isPendingEndEnabled)
+            AlarmHelper.scheduleVacationEnd(this, pendingVacationId,pendingTitle, pendingEnd);
+    }
+
+    private boolean ensureExactAlarmAllowed() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+            if (!am.canScheduleExactAlarms()) {
+                /// Sends user to Settings to approve exact alarms
+                Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                startActivity(i);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void scheduleVacationAlarmsIfPermitted(int vacId, String title,
+                                                   Date startAt, boolean alertStart,
+                                                   Date endAt,   boolean alertEnd) {
+
+        if (Build.VERSION.SDK_INT >= 33 &&
+                ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            /// Defers until permission returns via launcher
+            pendingVacationId = vacId;
+            pendingTitle = title;
+            pendingStart = startAt;
+            pendingEnd = endAt;
+            isPendingStartEnabled = alertStart;
+            isPendingEndEnabled = alertEnd;
+
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            return;
+        }
+
+        ///Exact alarm permission
+        if (!ensureExactAlarmAllowed()) {
+            pendingVacationId = vacId;
+            pendingTitle = title;
+            pendingStart = startAt;
+            pendingEnd = endAt;
+            isPendingStartEnabled = alertStart;
+            isPendingEndEnabled = alertEnd;
+            return;
+        }
+        else{
+            pendingVacationId = vacId;
+            pendingTitle = title;
+            pendingStart = startAt;
+            pendingEnd = endAt;
+            isPendingStartEnabled = alertStart;
+            isPendingEndEnabled = alertEnd;
+        }
+        schedulePendingAlertIfExist();
+    }
+
+
+    private Date atNineAmLocal(String yyyyMmDd) {
+        Date d = DateFmt.parseStrict(yyyyMmDd);
+        if (d == null) return null;
+
+        java.time.ZoneId zone = java.time.ZoneId.systemDefault();
+        java.time.LocalDate ld = java.time.Instant.ofEpochMilli(d.getTime()).atZone(zone).toLocalDate();
+        java.time.ZonedDateTime zdt = ld.atTime(9, 0).atZone(zone);
+        return new Date(zdt.toInstant().toEpochMilli());
+    }
+
+    /// ****** End Notifications Code ******
+
+//ASN Remove after testing
+//    //Used to test if Notifications are going through.
+//    private void testVacationEndIn10s() {
+//        int testId = 999999;
+//        String testTitle = "Vacation Test";
+//        if (Build.VERSION.SDK_INT >= 33 &&
+//                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+//                        PackageManager.PERMISSION_GRANTED) {
+//            // ask first or just return
+//            return;
+//        }
+//        if (Build.VERSION.SDK_INT >= 31) {
+//            AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+//            if (!am.canScheduleExactAlarms()) {
+//                startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
+//                return;
+//            }
+//        }
+//        AlarmHelper.scheduleVacationEnd(getApplicationContext(), testId, testTitle,
+//                new Date(System.currentTimeMillis() + 10_000L));
+//    }
+
 }

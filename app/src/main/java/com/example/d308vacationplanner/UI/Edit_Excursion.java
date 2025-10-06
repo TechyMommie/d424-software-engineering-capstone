@@ -1,16 +1,26 @@
 package com.example.d308vacationplanner.UI;
+import android.Manifest;
 import android.app.DatePickerDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.widget.SwitchCompat;
-import android.widget.TextView;
 import android.widget.Toast;
+import android.provider.Settings;
+import android.app.AlarmManager;
 
 import com.example.d308vacationplanner.DateFmt;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import com.example.d308vacationplanner.Notifications.AlarmHelper;
 import com.example.d308vacationplanner.R;
@@ -25,6 +35,10 @@ import java.util.concurrent.Executors;
 public class Edit_Excursion extends AppCompatActivity {
     private EditText txtTitle,txtDate;
     private SwitchCompat swAlertExcursion;
+    private int pendingExcursionId;
+    private String pendingTitle;
+    private Date pendingStart;
+    private boolean isPendingAlertEnabled;
     private Repository repository;
     private Vacation currentVacation;
     private int excursionId = -1;
@@ -44,17 +58,11 @@ public class Edit_Excursion extends AppCompatActivity {
         vacationId = getIntent().getIntExtra(Detail_Vacation.EXTRA_VACATION_ID, -1);
 
         Button btnSave = findViewById(R.id.btnSaveExcursion);
-        TextView header = findViewById(R.id.excursionEdit_title);
 
-        if (excursionId == -1) {
-            // New excursion
+        if (excursionId == -1)
             setTitle("New Excursion");
-            header.setText("New Excursion");
-        } else {
-            // Editing existing excursion
+        else
             setTitle("Edit Excursion");
-            header.setText("Edit Excursion");
-        }
 
         //Bind text editors.
         txtTitle = findViewById(R.id.title_edittext);
@@ -72,7 +80,6 @@ public class Edit_Excursion extends AppCompatActivity {
                  txtTitle.setText(e.getExcursionTitle());
                  txtDate.setText(e.getDate());
 
-                 // derive vacationId if not supplied
                  if (vacationId == -1) {
                      vacationId = e.getVacationId();
                      Log.d("Edit_Excursion", "derived vacationId=" + vacationId + " from excursion");
@@ -92,12 +99,40 @@ public class Edit_Excursion extends AppCompatActivity {
             return;
         }
 
+        //ASN Testing
+//        if (ensureExactAlarmAllowed()) {
+//            scheduleExcursionTestIn10s();
+//        }
+//       scheduleExcursionTestIn10s();
+
+
         //Sets cancel button and returns to previous screen.
         findViewById(R.id.btnCancelExcursion).setOnClickListener(v->{
             setResult(RESULT_CANCELED);
             finish();
         });
+
     }
+
+    //ASN Remove after testing
+    //TEST==================================================
+//    private void scheduleExcursionTestIn10s() {
+//        int testId = 999999;
+//        String testTitle = "Excursion Test";
+//
+//        Date dateIn10s = new Date(System.currentTimeMillis() + 10_000L);
+//        try {
+//            AlarmHelper.scheduleExcursion(getApplicationContext(), testId, testTitle, dateIn10s);
+//            Toast.makeText(this, "Scheduled test notification for ~10s from now.", Toast.LENGTH_SHORT).show();
+//        } catch (Exception ex) {
+//            Log.e("Edit_Excursion", "Failed to schedule test notification", ex);
+//            Toast.makeText(this, "Failed to schedule test. Check Logcat.", Toast.LENGTH_SHORT).show();
+//        }
+//    }
+
+    //TEST====================================================
+
+    ///Attaches date picker to ensure correct date format.
     private void attachDatePicker(EditText field) {
         field.setInputType(InputType.TYPE_NULL);
         field.setFocusable(false);
@@ -122,6 +157,33 @@ public class Edit_Excursion extends AppCompatActivity {
         });
     }
 
+    ///Saves a new excursion.
+    private void saveNewExcursion() {
+        if (!ensureVacationCached()) return;
+
+        String title = txtTitle.getText().toString().trim();
+        Date dateObj = DateFmt.parseStrict(txtDate.getText().toString());
+        if (!validateExcursionInVacation(dateObj)) return;
+
+        boolean alertExc = swAlertExcursion.isChecked();
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            Excursion e = new Excursion(0, title, DateFmt.format(dateObj), vacationId);
+            long newId = repository.insertExcursionReturnId(e);
+
+            if (alertExc && newId > 0) {
+                try {
+                    AlarmHelper.scheduleExcursion(getApplicationContext(), (int)newId, title, dateObj);
+                } catch (Exception ex) {
+                    Log.e("Edit_Excursion", "Failed to schedule new excursion", ex);
+                }
+            }
+
+            runOnUiThread(this::finish);
+        });
+    }
+
+    ///Saves changes to an existing excursion.
     private void saveEditedExcursion() {
         if (existingExcursion == null) {
             Toast.makeText(this, "Excursion not loaded.", Toast.LENGTH_SHORT).show();
@@ -130,7 +192,7 @@ public class Edit_Excursion extends AppCompatActivity {
 
         final String title = txtTitle.getText().toString().trim();
         final Date   dateObj = DateFmt.parseStrict(txtDate.getText().toString());
-
+        boolean alertExcursion = swAlertExcursion.isChecked();
 
         Executors.newSingleThreadExecutor().execute(() -> {
             Vacation v = currentVacation;
@@ -149,10 +211,8 @@ public class Edit_Excursion extends AppCompatActivity {
                 return;
             }
 
-            final Vacation vFinal = v;
-
-            Date start = DateFmt.parseStrict(vFinal.getStartDate());
-            Date end   = DateFmt.parseStrict(vFinal.getEndDate());
+            Date start = DateFmt.parseStrict(v.getStartDate());
+            Date end   = DateFmt.parseStrict(v.getEndDate());
 
             boolean invalid = (start == null || end == null) ||
                     dateObj.before(start) || dateObj.after(end);
@@ -164,45 +224,30 @@ public class Edit_Excursion extends AppCompatActivity {
                 );
                 return;
             }
-        // valid → update
+
             existingExcursion.setExcursionTitle(title);
             existingExcursion.setDate(DateFmt.format(dateObj));
             repository.updateExcursion(existingExcursion);
-            runOnUiThread(this::finish);
+
+            AlarmHelper.cancelExcursion(getApplicationContext(), excursionId);
+
+            scheduleExcursionAlarmIfPermitted(excursionId,title,dateObj,alertExcursion);
+
+            try {
+                AlarmHelper.scheduleExcursion(
+                        getApplicationContext(),
+                        existingExcursion.getExcursionId(),
+                        title,
+                        dateObj);
+            } catch (Exception ex) {
+                Log.e("Edit_Excursion", "Failed to schedule excursion", ex);
+            }
+
+            runOnUiThread(Edit_Excursion.this::finish);
         });
 
-        AlarmHelper.scheduleExcursion(this, excursionId, title, dateObj);
     }
 
-    private void saveNewExcursion() {
-        if(!ensureVacationCached())
-            return;
-
-        String title = txtTitle.getText().toString().trim();
-        Date dateObj = DateFmt.parseStrict(txtDate.getText().toString());
-
-        if (!validateExcursionInVacation(dateObj))
-            return;
-
-        Excursion e = new Excursion(
-                0,                      // new id
-                title,
-                DateFmt.format(dateObj),// store as formatted string consistently
-                vacationId
-        );
-
-        boolean alertExc = swAlertExcursion.isChecked();
-
-        runOnUiThread(()-> ensureNotificationPermission());
-        if(alertExc){
-            AlarmHelper.scheduleExcursion(Edit_Excursion.this, excursionId, title, dateObj);
-        }
-
-        Executors.newSingleThreadExecutor().execute(() -> {
-            repository.insertExcursion(e);
-            runOnUiThread(this::finish);
-        });
-    }
 
     private boolean ensureVacationCached() {
         if (currentVacation == null && vacationId != -1) {
@@ -216,6 +261,7 @@ public class Edit_Excursion extends AppCompatActivity {
         return true;
     }
 
+    ///Validates whether the excursion can be saved.
     private boolean validateExcursionInVacation(Date excursionDate){
         if (excursionDate == null) {
             Toast.makeText(this,"Please select an excursion date.", Toast.LENGTH_SHORT).show();
@@ -236,15 +282,71 @@ public class Edit_Excursion extends AppCompatActivity {
         }
         return true;
     }
+
+    /// ****** Notification Code ******
+
+    private void scheduleExcursionAlarmIfPermitted(int excursionId, String title, Date start, boolean alert)
+    {
+        if (Build.VERSION.SDK_INT >= 33 &&
+                ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED)
+        {
+            pendingExcursionId = excursionId;
+            pendingTitle = title;
+            pendingStart = start;
+            isPendingAlertEnabled = true;
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+
+        ///Exact alarm permission
+        if(!ensureExactAlarmAllowed()){
+            pendingExcursionId = excursionId;
+            pendingTitle = title;
+            pendingStart = start;
+            isPendingAlertEnabled = true;
+            return;
+        }
+        else{
+            pendingExcursionId = excursionId;
+            pendingTitle = title;
+            pendingStart = start;
+            isPendingAlertEnabled = true;
+        }
+        schedulePendingAlertIfExist();
+    }
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (!granted) {
+                    schedulePendingAlertIfExist();
+                }
+            });
+    private void schedulePendingAlertIfExist(){
+        if(isPendingAlertEnabled)
+            AlarmHelper.scheduleExcursion(this,pendingExcursionId, pendingTitle, pendingStart);
+    }
+
     private void ensureNotificationPermission() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(
-                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
-                        1001
-                );
-            }
+        if (Build.VERSION.SDK_INT >= 33 &&
+                ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            schedulePendingAlertIfExist();
         }
     }
+    private boolean ensureExactAlarmAllowed() {
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+            if (!am.canScheduleExactAlarms()) {
+                // Explain to the user why you need this, then send them to Settings:
+                Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                startActivity(i); // returns to your app after the user decision
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /// ****** End Notification Code ******
 }

@@ -21,7 +21,6 @@ public class Repository {
     private LiveData<List<Vacation>> mAllVacations;
     VacationDatabaseBuilder db;
     private static int NUMBER_OF_THREADS=4;
-    //static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
     static final ExecutorService databaseExecutor= Executors.newSingleThreadExecutor();
 
     public Repository(Application application) {
@@ -52,6 +51,7 @@ public class Repository {
             catch (Exception ex) { Log.e("DB", "updateVacation failed", ex); }
         });
     }
+
     public void deleteVacation(Vacation vacation){
         databaseExecutor.execute(()->{
             try{mVacationDAO.Delete(vacation);}
@@ -63,8 +63,20 @@ public class Repository {
         return mExcursionDAO.countByVacation(vacationId);
     }
 
+    public int vacationCount(long vacationId){
+        return mVacationDAO.countByVacation(vacationId);
+    }
+
     public boolean tryDeleteVacation(long vacationId){
         return mVacationDAO.deleteIfNoExcursions(vacationId) > 0;
+    }
+
+    public int insertVacationReturnId(Vacation vacation){
+        databaseExecutor.execute(()->{
+            try{mVacationDAO.Insert(vacation);}
+            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
+        });
+        return vacation.getVacationId();
     }
 
 //Excursions
@@ -84,6 +96,14 @@ public class Repository {
             try{mExcursionDAO.Insert(excursion);}
             catch (Exception ex) { Log.e("DB", "insertExcursion failed", ex); }
         });
+    }
+
+    public int insertExcursionReturnId(Excursion excursion){
+        databaseExecutor.execute(()->{
+            try{mExcursionDAO.Insert(excursion);}
+            catch (Exception ex) { Log.e("DB", "insertExcursion failed", ex); }
+        });
+        return excursion.getExcursionId();
     }
 
     public void updateExcursion(Excursion excursion){
@@ -116,12 +136,4 @@ public class Repository {
         });
     }
 
-    public void fillExcursionIfEmpty(){
-        databaseExecutor.execute(()->{
-            Excursion item1 = new Excursion(1,"Boat Ride","2025/11/26", 1);
-            Excursion item2 = new Excursion(1,"City Tour","2025/11/27", 1);
-            mExcursionDAO.Insert(item1);
-            mExcursionDAO.Insert(item2);
-        });
-    }
 }
