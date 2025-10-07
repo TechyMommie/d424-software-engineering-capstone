@@ -6,6 +6,13 @@ vacations and it's excursions. The user can share vacation and excursion
 details via email and schedule notification alerts on start date and end date
 of their vacations as well as the date of their excursion.
 
+## Build
+- applicationId "com.example.d308vacationplanner"
+- minSdk 26
+- targetSdk 34
+- versionCode 1
+- versionName "1.0"
+
 ## App overview
 - Language: Java
 - DB: Room (Vacations, Excursions)
@@ -58,3 +65,6 @@ of their vacations as well as the date of their excursion.
 ## SHARE
 # Email
 - On the "Vacation Details" page press the arrow combination on the top right of the screen.
+
+# Link to Commit History
+https://gitlab.com/wgu-gitlab-environment/student-repos/anorw10/d308-mobile-application-development-android/-/commits/Working_Branch?ref_type=heads
