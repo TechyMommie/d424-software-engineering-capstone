@@ -1,4 +1,4 @@
-# D308 Vacation Planner
+# Sonriegh Travel Planning Group Vacation Planner
 
 ## Purpose of this application
 -The purpose of this application is to assist the user in planning a 
@@ -7,7 +7,7 @@ details via email and schedule notification alerts on start date and end date
 of their vacations as well as the date of their excursion.
 
 ## Build
-- applicationId "com.example.d308vacationplanner"
+- applicationId "com.example.stpgvacationplanner"
 - minSdk 26
 - targetSdk 34
 - versionCode 1

@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.d308vacationplanner'
+    namespace 'com.example.stpgvacationplanner'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.example.d308vacationplanner"
+        applicationId "com.example.stpgvacationplanner"
         minSdk 26
         targetSdk 34
         versionCode 1
