@@ -27,4 +27,13 @@
     <string name="alert_end_day">Alert on end date</string>
     <string name="alert_excursion">Alert on excursion day</string>
     <string name="share">Share</string>
+    <string name="btnSaveNewUser">Let\'s Plan</string>
+    <string name="btnCancelNewUser">Nevermind</string>
+    <string name="txtNewUsername">Username:</string>
+    <string name="txtNewUserPass1">Password:</string>
+    <string name="txtNewUserPass2">Confirm Password:</string>
+    <string name="txtEditNewUserPass1">Add Password</string>
+    <string name="txtEditNewUsername">Add Username</string>
+    <string name="txtEditNewUserPass2">Confirm Password</string>
+    <string name="txtNewUserRegistration">New User Registration</string>
 </resources>
