@@ -54,7 +54,7 @@
         app:layout_constraintVertical_bias="0.447" />
 
     <EditText
-        android:id="@+id/textEditUserName"
+        android:id="@+id/textEditUsername"
         android:layout_width="246dp"
         android:layout_height="54dp"
         android:background="#FFFFFF"
@@ -93,7 +93,7 @@
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/txtPassword"
-        app:layout_constraintEnd_toStartOf="@+id/textEditUserName"
+        app:layout_constraintEnd_toStartOf="@+id/textEditUsername"
         app:layout_constraintHorizontal_bias="0.421"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

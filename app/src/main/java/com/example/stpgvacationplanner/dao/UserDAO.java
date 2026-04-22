@@ -15,11 +15,17 @@ import java.util.List;
 @Dao
 public interface UserDAO {
     @Insert
-    void insertUser(User user);
+    void Insert(User user);
     @Update
-    void updateUser(User user);
+    void Update(User user);
     @Delete
-    void deleteUser(User user);
+    void Delete(User user);
+
+    @Query("SELECT * FROM users")
+    LiveData<List<User>> getAllUsers();
+
+    @Query("SELECT * FROM users WHERE username = :username LIMIT 1")
+    User getUserByUsername(String username);
 
     @Query("SELECT * FROM users WHERE username = :username AND password = :password LIMIT 1")
     User login(String username, String password);
@@ -32,9 +38,5 @@ public interface UserDAO {
 
     @Query("UPDATE users SET password = :password WHERE username = :username")
     void updatePasswordByUsername(String username, String password);
-
-
-
-
 
 }

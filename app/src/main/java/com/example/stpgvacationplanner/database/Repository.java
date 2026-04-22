@@ -5,8 +5,10 @@ import android.util.Log;
 import androidx.lifecycle.LiveData;
 
 import com.example.stpgvacationplanner.dao.ExcursionDAO;
+import com.example.stpgvacationplanner.dao.UserDAO;
 import com.example.stpgvacationplanner.dao.VacationDAO;
 import com.example.stpgvacationplanner.entities.Excursion;
+import com.example.stpgvacationplanner.entities.User;
 import com.example.stpgvacationplanner.entities.Vacation;
 
 import java.util.List;
@@ -17,6 +19,7 @@ public class Repository {
 
     private ExcursionDAO mExcursionDAO;
     private VacationDAO mVacationDAO;
+    private UserDAO mUserDAO;
     private LiveData<List<Excursion>> mAllExcursions;
     private LiveData<List<Vacation>> mAllVacations;
     VacationDatabaseBuilder db;
@@ -27,6 +30,41 @@ public class Repository {
         db = VacationDatabaseBuilder.getDatabase(application);
         mExcursionDAO = db.excursionDAO();
         mVacationDAO = db.vacationDAO();
+        mUserDAO = db.userDAO();
+    }
+
+    /// ***** User ******
+    public LiveData<List<User>> getmAllUsers(){ return mUserDAO.getAllUsers();}
+
+    public User getUserByUsername(String username){
+        return mUserDAO.getUserByUsername(username);
+    }
+
+
+    public boolean login(String username, String password) {
+        User user = mUserDAO.login(username, password);
+        return user != null;
+    }
+
+    public void insertUser(User user){
+        databaseExecutor.execute(()->{
+            try{mUserDAO.Insert(user);}
+            catch (Exception ex) { Log.e("DB", "insertUser failed", ex); }
+        });
+    }
+
+    public void updateUser(User user){
+        databaseExecutor.execute(()->{
+            try{mUserDAO.Update(user);}
+            catch (Exception ex) { Log.e("DB", "updateUser failed", ex); }
+        });
+    }
+
+    public void deleteUser(User user){
+        databaseExecutor.execute(()->{
+            try{mUserDAO.Delete(user);}
+            catch (Exception ex) { Log.e("DB", "deleteUser failed", ex);}
+        });
     }
 
     /// ****** Vacations ******

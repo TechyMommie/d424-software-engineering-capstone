@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,8 +14,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.stpgvacationplanner.R;
+import com.example.stpgvacationplanner.database.Repository;
 
 public class MainActivity extends AppCompatActivity {
+
+    private Repository repository;
+    private EditText txtEditUsername;
+    private EditText txtEditPassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,15 +34,54 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button btnEnter = findViewById(R.id.btnEnter);
-        btnEnter.setOnClickListener(new View.OnClickListener(){
+        ///Bind text editors.
+        repository = new Repository(getApplication());
+        txtEditUsername = findViewById(R.id.textEditUsername);
+        txtEditPassword = findViewById(R.id.textEditPassword);
+
+        Button btnLogin = findViewById(R.id.btnEnter);
+        btnLogin.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
                 Log.d("NAV","Button clicked");
-                 Intent intent = new Intent(MainActivity.this, Vacation_View.class);
-                startActivity(intent);
+                 //Intent intent = new Intent(MainActivity.this, Vacation_View.class);
+
+                String username = txtEditUsername.getText().toString().trim();
+                String password = txtEditPassword.getText().toString().trim();
+
+                if(username.isEmpty()){
+                    txtEditUsername.setError("Username is required.");
+                    txtEditUsername.requestFocus();
+                    return;
+                }
+                else if (password.isEmpty()) {
+                    txtEditPassword.setError("Password is required.");
+                    txtEditPassword.requestFocus();
+                    return;
+                }
+
+                boolean isValidUser = isValidCredentials(username, password);
+
+                if(isValidUser){
+                    Intent intent = new Intent(MainActivity.this, Vacation_View.class );
+                    startActivity(intent);
+                }
+                else{
+                    txtEditPassword.setError("Invalid username or password");
+                    txtEditPassword.requestFocus();
+                }
             }
         });
+
+        Button btnCreateNewUser = findViewById(R.id.btnNewUser);
+        btnCreateNewUser.setOnClickListener(v-> {
+            Intent intent = new Intent(MainActivity.this, User_Registration.class);
+            startActivity(intent);
+        });
+    }
+
+    private boolean isValidCredentials(String username, String password){
+        return repository.login(username, password);
     }
 
 }

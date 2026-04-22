@@ -31,7 +31,7 @@ public interface VacationDAO {
     @Query("SELECT * FROM vacations ORDER BY startDate ASC")
     LiveData<List<Vacation>> getAllVacations();
 
-    @Query("SELECT * FROM vacations WHERE vacationId=:vacation;")
+    @Query("SELECT * FROM vacations WHERE vacationId=:vacation")
     LiveData<Vacation> getVacationById(int vacation);
 
     @Query("SELECT * FROM excursions WHERE vacationId = :vacationId ORDER BY date")

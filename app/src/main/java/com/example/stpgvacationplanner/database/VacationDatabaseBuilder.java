@@ -7,14 +7,17 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.example.stpgvacationplanner.dao.ExcursionDAO;
+import com.example.stpgvacationplanner.dao.UserDAO;
 import com.example.stpgvacationplanner.dao.VacationDAO;
 import com.example.stpgvacationplanner.entities.Excursion;
+import com.example.stpgvacationplanner.entities.User;
 import com.example.stpgvacationplanner.entities.Vacation;
 
-@Database(entities = {Vacation.class, Excursion.class}, version = 7, exportSchema = false)
+@Database(entities = {Vacation.class, Excursion.class, User.class}, version = 10, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
     public abstract VacationDAO vacationDAO();
     public abstract ExcursionDAO excursionDAO();
+    public abstract UserDAO userDAO();
     private static volatile VacationDatabaseBuilder INSTANCE;
 
     static VacationDatabaseBuilder getDatabase(final Context context){
@@ -22,6 +25,7 @@ public abstract class VacationDatabaseBuilder extends RoomDatabase {
             synchronized (VacationDatabaseBuilder.class){
                 if(INSTANCE==null){
                     INSTANCE= Room.databaseBuilder(context.getApplicationContext(),VacationDatabaseBuilder.class, "MyVacationDatabase.db")
+                            .allowMainThreadQueries()
                             .fallbackToDestructiveMigration()
                             .build();
                 }
