@@ -15,6 +15,7 @@ import com.example.stpgvacationplanner.R;
 import com.example.stpgvacationplanner.VacationItemClickListener;
 import com.example.stpgvacationplanner.database.Repository;
 import com.example.stpgvacationplanner.entities.Vacation;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -34,6 +35,26 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         super.onCreate(savedInstanceState);
         Log.d("NAV","Detail_Vacation onCreate()");
         setContentView(R.layout.activity_vacations);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.getMenu().clear();
+        toolbar.inflateMenu(R.menu.menu_user_profile_only);
+
+        toolbar.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.action_profile) {
+                Intent intent = new Intent(Vacation_View.this, User_Profile.class);
+                startActivity(intent);
+                return true;
+            }
+
+            return false;
+        });
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
         recyclerView = findViewById(R.id.VacationViewExcursionRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

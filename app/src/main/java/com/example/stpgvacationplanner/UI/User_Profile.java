@@ -33,7 +33,7 @@ public class User_Profile  extends AppCompatActivity {
     private ImageView profileImageView;
     private EditText editFirstName, editLastName, editEmail, editPhone;
     private Switch switchDarkMode;
-    private Button btnSelectFromGallery, btnTakePhoto, btnSaveProfileChanges;
+    private Button btnSelectFromGallery, btnTakePhoto, btnSaveProfileChanges, btnCancelProfileChanges;
 
     private String selectedImageUriString = null;
 
@@ -57,12 +57,15 @@ public class User_Profile  extends AppCompatActivity {
         btnTakePhoto = findViewById(R.id.btnTakePhoto);
         btnSaveProfileChanges = findViewById(R.id.btnSaveProfileChanges);
         switchDarkMode = findViewById(R.id.switchDarkMode);
-
+        btnCancelProfileChanges = findViewById(R.id.btnCancelProfileChanges);
 
         btnSelectFromGallery.setOnClickListener(v -> openGallery());
         btnTakePhoto.setOnClickListener(v -> checkCameraPermissionAndOpenCamera());
         btnSaveProfileChanges.setOnClickListener(v -> saveProfile());
-
+        btnCancelProfileChanges.setOnClickListener(v->{
+            setResult(RESULT_CANCELED);
+            finish();
+        });
         loadProfile();
     }
 
@@ -104,6 +107,7 @@ public class User_Profile  extends AppCompatActivity {
         );
         repository.saveUserProfile(profile);
         Toast.makeText(this, "Profile saved.", Toast.LENGTH_SHORT).show();
+        finish();
     }
 
     private void openGallery() {

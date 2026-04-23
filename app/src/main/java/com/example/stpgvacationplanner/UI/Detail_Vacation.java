@@ -55,6 +55,10 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             if (item.getItemId() == R.id.action_share) {
                 shareVacation();
                 return true;
+            } else if (item.getItemId() == R.id.action_profile) {
+                Intent intent = new Intent(Detail_Vacation.this, User_Profile.class);
+                startActivity(intent);
+                return true;
             }
             return false;
         });

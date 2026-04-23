@@ -27,6 +27,7 @@
     <string name="alert_end_day">Alert on end date</string>
     <string name="alert_excursion">Alert on excursion day</string>
     <string name="share">Share</string>
+    <string name="profile">User Profile</string>
     <string name="btnSaveNewUser">Let\'s Plan</string>
     <string name="btnCancelNewUser">Nevermind</string>
     <string name="txtNewUsername">Username:</string>

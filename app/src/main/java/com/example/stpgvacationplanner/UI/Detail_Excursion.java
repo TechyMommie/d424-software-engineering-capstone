@@ -15,6 +15,7 @@ import com.example.stpgvacationplanner.helpers.DateFmt;
 import com.example.stpgvacationplanner.R;
 import com.example.stpgvacationplanner.database.Repository;
 import com.example.stpgvacationplanner.entities.Excursion;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class Detail_Excursion extends AppCompatActivity {
     private TextView title,date;
@@ -47,6 +48,25 @@ public class Detail_Excursion extends AppCompatActivity {
         setContentView(R.layout.activity_excursion_detail);
         ensureNotificationPermission();
 
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.getMenu().clear();
+        toolbar.inflateMenu(R.menu.menu_user_profile_only);
+
+        toolbar.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.action_profile) {
+                Intent intent = new Intent(Detail_Excursion.this, User_Profile.class);
+                startActivity(intent);
+                return true;
+            }
+
+            return false;
+        });
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
         int excursionId = getIntent().getIntExtra(EXTRA_EXCURSION_ID, -1);
         if(excursionId == -1){
             finish();
@@ -74,6 +94,7 @@ public class Detail_Excursion extends AppCompatActivity {
             i.putExtra(Detail_Excursion.EXTRA_EXCURSION_ID, excursionId);
             startActivity(i);
         });
+
 
         //Alert user before deleting an excursion.
         findViewById(R.id.btnExcursionDelete).setOnClickListener(v->{
