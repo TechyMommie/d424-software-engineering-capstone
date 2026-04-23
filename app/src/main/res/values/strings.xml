@@ -36,4 +36,18 @@
     <string name="txtEditNewUsername">Add Username</string>
     <string name="txtEditNewUserPass2">Confirm Password</string>
     <string name="txtNewUserRegistration">New User Registration</string>
+    <string name="txtUserProfile">User Profile</string>
+    <string name="txtFirstName">First Name:</string>
+    <string name="txtLastName">Last Name:</string>
+    <string name="txtEmail">Email:</string>
+    <string name="txtPhone">Phone:</string>
+    <string name="txtEditFirstName">First Name</string>
+    <string name="txtEditLastName">Last Name</string>
+    <string name="txtEditEmail">Email</string>
+    <string name="txtEditPhone">Phone</string>
+    <string name="btnSaveUserProfileChanges">Save</string>
+    <string name="btnCancelProfileChanges">Cancel</string>
+    <string name="btnTakePhoto">Take Photo</string>
+    <string name="btnSelectFromGallery">Select Photo</string>
+    <string name="switchDarkMode">Switch To Dark/Light Mode</string>
 </resources>

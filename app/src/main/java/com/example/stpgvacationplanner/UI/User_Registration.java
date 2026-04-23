@@ -74,9 +74,8 @@ public class User_Registration extends AppCompatActivity {
 
             repository.insertUser(newUser);
             Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(User_Registration.this, Vacation_View.class);
+            Intent intent = new Intent(User_Registration.this, User_Profile.class);
             startActivity(intent);
-            finish();
 
         });
         btnCancelNewUser.setOnClickListener(v-> finish());

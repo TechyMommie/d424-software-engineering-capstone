@@ -25,6 +25,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".UI.User_Profile"
+            android:exported="false"
+            android:label="User Profile">
+        </activity>
         <activity android:name=".UI.User_Registration"
             android:exported="false"
             android:label="User Registration">
@@ -57,7 +61,5 @@
         </activity>
         <receiver android:name=".notifications.ExcursionAlarmReceiver" android:exported="true"/>
         <receiver android:name=".notifications.VacationAlarmReceiver"  android:exported="true"/>
-
     </application>
-
 </manifest>

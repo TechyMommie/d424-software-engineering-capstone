@@ -6,9 +6,11 @@ import androidx.lifecycle.LiveData;
 
 import com.example.stpgvacationplanner.dao.ExcursionDAO;
 import com.example.stpgvacationplanner.dao.UserDAO;
+import com.example.stpgvacationplanner.dao.UserProfileDAO;
 import com.example.stpgvacationplanner.dao.VacationDAO;
 import com.example.stpgvacationplanner.entities.Excursion;
 import com.example.stpgvacationplanner.entities.User;
+import com.example.stpgvacationplanner.entities.UserProfile;
 import com.example.stpgvacationplanner.entities.Vacation;
 
 import java.util.List;
@@ -20,6 +22,7 @@ public class Repository {
     private ExcursionDAO mExcursionDAO;
     private VacationDAO mVacationDAO;
     private UserDAO mUserDAO;
+    private UserProfileDAO mUserProfileDAO;
     private LiveData<List<Excursion>> mAllExcursions;
     private LiveData<List<Vacation>> mAllVacations;
     VacationDatabaseBuilder db;
@@ -31,6 +34,7 @@ public class Repository {
         mExcursionDAO = db.excursionDAO();
         mVacationDAO = db.vacationDAO();
         mUserDAO = db.userDAO();
+        mUserProfileDAO = db.userProfileDAO();
     }
 
     /// ***** User ******
@@ -67,6 +71,14 @@ public class Repository {
         });
     }
 
+    /// ****** User Profile ******
+    public UserProfile getProfileByUserId(int userId){
+        return mUserProfileDAO.getProfileByUserId(userId);
+    }
+
+    public void saveUserProfile(UserProfile profile){
+        mUserProfileDAO.insertProfile(profile);
+    }
     /// ****** Vacations ******
     public LiveData<List<Vacation>> getmAllVacations(){
             return mVacationDAO.getAllVacations();
