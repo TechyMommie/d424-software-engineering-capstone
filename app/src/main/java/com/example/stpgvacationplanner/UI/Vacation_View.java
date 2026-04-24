@@ -21,6 +21,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 import java.util.List;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -36,6 +37,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     public static final String MODE_ADD = "ADD";
     private TextView txtCountdownTitle;
     private TextView txtCountdownDays;
+    private int currentUserId;
 
 
     @Override
@@ -45,6 +47,13 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         setContentView(R.layout.activity_vacations);
 
         repository = new Repository(getApplication());
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
+
+        if (currentUserId == -1) {
+            Toast.makeText(this, "User ID was not found.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.getMenu().clear();
@@ -55,6 +64,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
             if (id == R.id.action_profile) {
                 Intent intent = new Intent(Vacation_View.this, User_Profile.class);
+                intent.putExtra("USER_ID", currentUserId);
                 startActivity(intent);
                 return true;
             }
@@ -65,6 +75,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
         txtCountdownTitle = findViewById(R.id.txtCountdownTitle);
         txtCountdownDays = findViewById(R.id.txtCountdownDays);
 

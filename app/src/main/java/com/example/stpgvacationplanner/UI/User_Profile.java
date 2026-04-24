@@ -44,7 +44,7 @@ public class User_Profile  extends AppCompatActivity {
     private static final String DARK_MODE_KEY = "dark_mode";
 
     //ASN Temporary: Replace this with the logged-in user id
-    private int currentUserId = 1;
+    private int currentUserId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,6 +92,13 @@ public class User_Profile  extends AppCompatActivity {
             }
         });
 
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
+
+        if(currentUserId == -1){
+            Toast.makeText(this, "User ID was not found.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
         loadProfile();
     }
 

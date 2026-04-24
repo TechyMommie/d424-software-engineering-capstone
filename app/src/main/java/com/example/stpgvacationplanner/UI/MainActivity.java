@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.stpgvacationplanner.R;
 import com.example.stpgvacationplanner.database.Repository;
+import com.example.stpgvacationplanner.entities.User;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -74,10 +75,11 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
 
-                boolean isValidUser = isValidCredentials(username, password);
+                User loggedInUser = repository.login(username, password);
 
-                if(isValidUser){
-                    Intent intent = new Intent(MainActivity.this, Vacation_View.class );
+                if(loggedInUser != null){
+                    Intent intent = new Intent(MainActivity.this, Vacation_View.class);
+                    intent.putExtra("USER_ID", loggedInUser.getUserId());
                     startActivity(intent);
                 }
                 else{
@@ -92,10 +94,6 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, User_Registration.class);
             startActivity(intent);
         });
-    }
-
-    private boolean isValidCredentials(String username, String password){
-        return repository.login(username, password);
     }
 
 }

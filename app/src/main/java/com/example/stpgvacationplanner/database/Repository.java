@@ -37,17 +37,16 @@ public class Repository {
         mUserProfileDAO = db.userProfileDAO();
     }
 
+    ///****** Login ******
+    public User login(String username, String password) {
+        return mUserDAO.login(username, password);
+    }
+
     /// ***** User ******
     public LiveData<List<User>> getmAllUsers(){ return mUserDAO.getAllUsers();}
 
     public User getUserByUsername(String username){
         return mUserDAO.getUserByUsername(username);
-    }
-
-
-    public boolean login(String username, String password) {
-        User user = mUserDAO.login(username, password);
-        return user != null;
     }
 
     public void insertUser(User user){
@@ -79,6 +78,7 @@ public class Repository {
     public void saveUserProfile(UserProfile profile){
         mUserProfileDAO.insertProfile(profile);
     }
+
     /// ****** Vacations ******
     public LiveData<List<Vacation>> getmAllVacations(){
             return mVacationDAO.getAllVacations();
