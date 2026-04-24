@@ -20,6 +20,12 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.widget.TextView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 public class Vacation_View extends AppCompatActivity  implements VacationItemClickListener {
     RecyclerView recyclerView;
@@ -28,6 +34,8 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     private Repository repository;
     public static final String EXTRA_MODE = "MODE";
     public static final String MODE_ADD = "ADD";
+    private TextView txtCountdownTitle;
+    private TextView txtCountdownDays;
 
 
     @Override
@@ -35,6 +43,8 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         super.onCreate(savedInstanceState);
         Log.d("NAV","Detail_Vacation onCreate()");
         setContentView(R.layout.activity_vacations);
+
+        repository = new Repository(getApplication());
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.getMenu().clear();
@@ -55,6 +65,10 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
+        txtCountdownTitle = findViewById(R.id.txtCountdownTitle);
+        txtCountdownDays = findViewById(R.id.txtCountdownDays);
+
+        loadVacationCountdown();
 
         recyclerView = findViewById(R.id.VacationViewExcursionRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -64,8 +78,6 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
         recyclerView.setAdapter(vacationAdapter);
         repository = new Repository(getApplication());
-
-
 
         itemVacationList = repository.getmAllVacations();
         repository.getmAllVacations().observe(this,vacation -> {
@@ -82,7 +94,42 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
     }
 
-    //Open Detail Vacation View
+    private void loadVacationCountdown() {
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
+        String today = sdf.format(new Date());
+
+        repository.getClosestUpcomingVacation(today).observe(this, vacation -> {
+            if (vacation == null) {
+                txtCountdownTitle.setText("No Upcoming Vacation");
+                txtCountdownDays.setText("Add a vacation to see your countdown.");
+                return;
+            }
+
+            try {
+                Date todayDate = sdf.parse(today);
+                Date startDate = sdf.parse(vacation.getStartDate());
+
+                long diff = startDate.getTime() - todayDate.getTime();
+                long daysRemaining = TimeUnit.MILLISECONDS.toDays(diff);
+
+                txtCountdownTitle.setText(vacation.getVacationTitle());
+
+                if (daysRemaining == 0) {
+                    txtCountdownDays.setText("Your vacation starts today!");
+                } else if (daysRemaining == 1) {
+                    txtCountdownDays.setText("1 day until your vacation!");
+                } else {
+                    txtCountdownDays.setText(daysRemaining + " days until your vacation!");
+                }
+
+            } catch (Exception e) {
+                txtCountdownTitle.setText("Countdown Error");
+                txtCountdownDays.setText("Could not calculate vacation countdown.");
+            }
+        });
+    }
+
+    ///Open Detail Vacation View
     @Override
     public void onClick(View v, int pos) {
         Vacation clicked = vacationAdapter.getItem(pos);

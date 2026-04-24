@@ -2,6 +2,7 @@ package com.example.stpgvacationplanner.UI;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +17,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -33,11 +35,15 @@ public class User_Profile  extends AppCompatActivity {
     private ImageView profileImageView;
     private EditText editFirstName, editLastName, editEmail, editPhone;
     private Switch switchDarkMode;
+    private SharedPreferences sharedPreferences;
     private Button btnSelectFromGallery, btnTakePhoto, btnSaveProfileChanges, btnCancelProfileChanges;
 
     private String selectedImageUriString = null;
 
-    // ASN Temporary: Replace this with the logged-in user id
+    private static final String PREFS_NAME = "app_settings";
+    private static final String DARK_MODE_KEY = "dark_mode";
+
+    //ASN Temporary: Replace this with the logged-in user id
     private int currentUserId = 1;
 
     @Override
@@ -66,6 +72,26 @@ public class User_Profile  extends AppCompatActivity {
             setResult(RESULT_CANCELED);
             finish();
         });
+        switchDarkMode = findViewById(R.id.switchDarkMode);
+        sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+
+        boolean isDarkMode = sharedPreferences.getBoolean(DARK_MODE_KEY, false);
+
+        //Set switch position
+        switchDarkMode.setChecked(isDarkMode);
+
+        switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            sharedPreferences.edit()
+                    .putBoolean(DARK_MODE_KEY, isChecked)
+                    .apply();
+
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+        });
+
         loadProfile();
     }
 

@@ -174,5 +174,8 @@ public class Repository {
         return db.vacationDAO().getVacationNow(id);
     }
 
+    public LiveData<Vacation> getClosestUpcomingVacation(String today) {
+        return db.vacationDAO().getClosestUpcomingVacation(today);
+    }
 
 }

@@ -37,6 +37,12 @@ public interface VacationDAO {
     @Query("SELECT * FROM excursions WHERE vacationId = :vacationId ORDER BY date")
     LiveData<List<Excursion>> getExcursionsForVacation(int vacationId);
 
+    @Query("SELECT * FROM vacations " +
+            "WHERE startDate >= :today " +
+            "ORDER BY startDate ASC " +
+            "LIMIT 1")
+    LiveData<Vacation> getClosestUpcomingVacation(String today);
+
     @Query(" DELETE FROM vacations " +
             "WHERE vacationId = :vacationId " +
             "AND NOT EXISTS (SELECT 1 FROM excursions WHERE vacationId = :vacationId)")
