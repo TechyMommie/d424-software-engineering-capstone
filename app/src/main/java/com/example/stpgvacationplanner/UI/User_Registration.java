@@ -72,11 +72,16 @@ public class User_Registration extends AppCompatActivity {
             newUser.setUsername(username);
             newUser.setPassword(password1);
 
-            repository.insertUser(newUser);
-            Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(User_Registration.this, User_Profile.class);
-            startActivity(intent);
+            long newUserId = repository.insertUserReturnId(newUser);
 
+
+            //repository.insertUser(newUser);
+            Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(User_Registration.this, User_Profile.class);
+            intent.putExtra("USER_ID", (int)newUserId);
+            startActivity(intent);
+            finish();
         });
         btnCancelNewUser.setOnClickListener(v-> finish());
     }

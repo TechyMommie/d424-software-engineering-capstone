@@ -42,6 +42,7 @@ public class Edit_Excursion extends AppCompatActivity {
     private Vacation currentVacation;
     private int excursionId = -1;
     private int vacationId = -1;
+    private int currentUserId;
     private Excursion existingExcursion;
 
     @Override
@@ -69,6 +70,7 @@ public class Edit_Excursion extends AppCompatActivity {
         swAlertExcursion =findViewById(R.id.swAlertExcursion);
 
         attachDatePicker(txtDate);
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
 
         //If an excursion exist, load the date.
         if(excursionId != -1){

@@ -9,13 +9,16 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 import com.example.stpgvacationplanner.entities.User;
+import com.example.stpgvacationplanner.entities.UserProfile;
 
 import java.util.List;
 
 @Dao
 public interface UserDAO {
+//    @Insert
+//    void Insert(User user);
     @Insert
-    void Insert(User user);
+    long Insert(User user);
     @Update
     void Update(User user);
     @Delete

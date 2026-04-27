@@ -11,6 +11,7 @@ public class Vacation {
     private String hotelName;
     private String startDate;
     private String endDate;
+    private int userId;
 
     //private Excursion excursionId; This may need to be a list?
 
@@ -23,6 +24,8 @@ public class Vacation {
         //this.excursionId = excursionId.getExcursionID();
     }
 
+    public int getUserId(){return userId;}
+    public void setUserId(int userId){this.userId = userId;}
     public int getVacationId() {
         return vacationId;
     }

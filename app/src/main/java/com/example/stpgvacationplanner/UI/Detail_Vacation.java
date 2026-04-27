@@ -41,6 +41,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
     private TextView txtTitle, txtHotel, txtStart,txtEnd;
     public static final String EXTRA_VACATION_ID =
             "com.example.d308vacationplanner.vacationId";
+    private int currentUserId = -1;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -57,6 +58,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
                 return true;
             } else if (item.getItemId() == R.id.action_profile) {
                 Intent intent = new Intent(Detail_Vacation.this, User_Profile.class);
+                intent.putExtra("USER_ID", currentUserId);
                 startActivity(intent);
                 return true;
             }
@@ -64,6 +66,8 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         });
 
         int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
+
         if (vacationId == -1) {
             Toast.makeText(this, "Missing vacation id", Toast.LENGTH_SHORT).show();//Remove
             finish();
@@ -105,6 +109,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         //Open vacation edit view.
         findViewById(R.id.btnVacationEdit).setOnClickListener(v->{
             Intent i = new Intent(Detail_Vacation.this, Edit_Vacation.class);
+            i.putExtra("USER_ID", currentUserId);
             i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, vacationId);
             startActivity(i);
         });
@@ -166,6 +171,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
     public void onClick(View v, int pos) {
         Excursion clicked = excursionAdapter.getItem(pos);
         Intent i = new Intent(Detail_Vacation.this, Detail_Excursion.class);
+        i.putExtra("USER_ID", currentUserId);
         i.putExtra(Detail_Excursion.EXTRA_EXCURSION_ID, clicked.getExcursionId());
         startActivity(i);
     }

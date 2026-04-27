@@ -76,10 +76,24 @@ public class Repository {
     }
 
     public void saveUserProfile(UserProfile profile){
-        mUserProfileDAO.insertProfile(profile);
+        databaseExecutor.execute(() -> {
+            try {
+                mUserProfileDAO.insertProfile(profile);
+            } catch (Exception ex) {
+                Log.e("DB", "saveUserProfile failed", ex);
+            }
+        });
+        //mUserProfileDAO.insertProfile(profile);
+    }
+
+    public long insertUserReturnId(User user){
+        return mUserDAO.Insert(user);
     }
 
     /// ****** Vacations ******
+    public LiveData<List<Vacation>> getVacationsByUserId(int userId) {
+        return mVacationDAO.getVacationsByUserId(userId);
+    }
     public LiveData<List<Vacation>> getmAllVacations(){
             return mVacationDAO.getAllVacations();
     }
@@ -174,8 +188,12 @@ public class Repository {
         return db.vacationDAO().getVacationNow(id);
     }
 
-    public LiveData<Vacation> getClosestUpcomingVacation(String today) {
-        return db.vacationDAO().getClosestUpcomingVacation(today);
+    public LiveData<Vacation> getClosestUpcomingVacationByUserId(int userId, String today) {
+        return mVacationDAO.getClosestUpcomingVacationByUserId(userId, today);
+    }
+
+    public void updateUserProfile(UserProfile profile) {
+        mUserProfileDAO.updateProfile(profile);
     }
 
 }

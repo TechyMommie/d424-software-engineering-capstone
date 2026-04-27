@@ -21,4 +21,5 @@ public interface UserProfileDAO {
 
     @Query("DELETE FROM user_profile WHERE userId = :userId")
     void deleteProfile(int userId);
+
 }

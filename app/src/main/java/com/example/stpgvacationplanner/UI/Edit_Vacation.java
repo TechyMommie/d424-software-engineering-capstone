@@ -39,6 +39,7 @@ public class Edit_Vacation extends AppCompatActivity {
     private String pendingTitle;
     private Date pendingStart, pendingEnd;
     private Vacation existingVacation;
+    private int currentUserId;
     private boolean isPendingStartEnabled, isPendingEndEnabled;
 
 
@@ -50,7 +51,12 @@ public class Edit_Vacation extends AppCompatActivity {
         ensureNotificationPermission();
 
         repository = new Repository(getApplication());
-
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
+        if(currentUserId == -1){
+            Toast.makeText(this, "User ID missing.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
         int vacationId = getIntent().getIntExtra(Detail_Vacation.EXTRA_VACATION_ID, -1);
 
         ///Bind text editors.
@@ -134,6 +140,7 @@ public class Edit_Vacation extends AppCompatActivity {
 
         Executors.newSingleThreadExecutor().execute(() -> {
             Vacation vNew = new Vacation(title, 0, hotel, DateFmt.format(start), DateFmt.format(end));
+            vNew.setUserId(currentUserId);
             long newId = repository.insertVacationReturnId(vNew);
             int vacId  = (int)newId;
 
@@ -157,7 +164,6 @@ public class Edit_Vacation extends AppCompatActivity {
 
         if (start == null) { txtStart.setError("Use " + DateFmt.PATTERN); return; }
         if (end == null)   { txtEnd.setError("Use " + DateFmt.PATTERN);   return; }
-        if (!end.after(start)) { txtEnd.setError("End date must be AFTER start date"); return; }
 
         Executors.newSingleThreadExecutor().execute(() -> {
             if (existingVacation == null) {

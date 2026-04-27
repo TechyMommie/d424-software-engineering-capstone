@@ -55,6 +55,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
             return;
         }
 
+        ///ToolBar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.getMenu().clear();
         toolbar.inflateMenu(R.menu.menu_user_profile_only);
@@ -75,6 +76,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
+
         currentUserId = getIntent().getIntExtra("USER_ID", -1);
         txtCountdownTitle = findViewById(R.id.txtCountdownTitle);
         txtCountdownDays = findViewById(R.id.txtCountdownDays);
@@ -90,15 +92,22 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         recyclerView.setAdapter(vacationAdapter);
         repository = new Repository(getApplication());
 
-        itemVacationList = repository.getmAllVacations();
-        repository.getmAllVacations().observe(this,vacation -> {
+        //itemVacationList = repository.getmAllVacations();
+        itemVacationList = repository.getVacationsByUserId(currentUserId);
+        repository.getVacationsByUserId(currentUserId).observe(this, vacation -> {
             if(vacation == null)return;
             vacationAdapter.setData(vacation);
         });
 
+//        repository.getmAllVacations().observe(this,vacation -> {
+//            if(vacation == null)return;
+//            vacationAdapter.setData(vacation);
+//        });
+
         FloatingActionButton fab = findViewById(R.id.AddFAB);
         fab.setOnClickListener(v->{
             Intent i = new Intent(Vacation_View.this, Edit_Vacation.class);
+            i.putExtra("USER_ID", currentUserId);
             i.putExtra(EXTRA_MODE, MODE_ADD);
             startActivity(i);
         });
@@ -109,7 +118,8 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
         String today = sdf.format(new Date());
 
-        repository.getClosestUpcomingVacation(today).observe(this, vacation -> {
+        //repository.getClosestUpcomingVacation(today).observe(this, vacation -> {
+        repository.getClosestUpcomingVacationByUserId(currentUserId, today).observe(this, vacation -> {
             if (vacation == null) {
                 txtCountdownTitle.setText("No Upcoming Vacation");
                 txtCountdownDays.setText("Add a vacation to see your countdown.");
@@ -145,6 +155,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     public void onClick(View v, int pos) {
         Vacation clicked = vacationAdapter.getItem(pos);
         Intent i = new Intent(Vacation_View.this, Detail_Vacation.class);
+        i.putExtra("USER_ID", currentUserId);
         i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, clicked.getVacationId());
         startActivity(i);
     }

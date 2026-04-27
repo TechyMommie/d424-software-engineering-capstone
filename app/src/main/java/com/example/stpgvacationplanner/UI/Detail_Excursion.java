@@ -21,6 +21,7 @@ public class Detail_Excursion extends AppCompatActivity {
     private TextView title,date;
     private Repository repository;
     private Excursion currentExcursion;
+    private int currentUserId = -1;
     public static final String EXTRA_EXCURSION_ID = "com.example.d308vacationplanner.EXTRA_EXCURSION_ID";
 
     private final ActivityResultLauncher<String> notificationLauncher =
@@ -57,6 +58,7 @@ public class Detail_Excursion extends AppCompatActivity {
 
             if (id == R.id.action_profile) {
                 Intent intent = new Intent(Detail_Excursion.this, User_Profile.class);
+                intent.putExtra("USER_ID", currentUserId);
                 startActivity(intent);
                 return true;
             }
@@ -68,6 +70,8 @@ public class Detail_Excursion extends AppCompatActivity {
         }
 
         int excursionId = getIntent().getIntExtra(EXTRA_EXCURSION_ID, -1);
+        currentUserId = getIntent().getIntExtra("USER_ID", -1);
+
         if(excursionId == -1){
             finish();
             return;
@@ -91,6 +95,7 @@ public class Detail_Excursion extends AppCompatActivity {
         //Open excursion edit view.
         findViewById(R.id.btnExcursionEdit).setOnClickListener(v->{
             Intent i = new Intent(Detail_Excursion.this, Edit_Excursion.class);
+            i.putExtra("USER_ID", currentUserId);
             i.putExtra(Detail_Excursion.EXTRA_EXCURSION_ID, excursionId);
             startActivity(i);
         });

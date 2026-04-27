@@ -37,7 +37,7 @@
         android:layout_marginTop="353dp"
         android:ems="10"
         android:inputType="text"
-        android:text="@string/txtEditFirstName"
+        android:hint="@string/txtEditFirstName"
         app:layout_constraintBottom_toTopOf="@+id/txtEditLastName"
         app:layout_constraintEnd_toEndOf="@+id/imageViewBackground"
         app:layout_constraintHorizontal_bias="0.366"
@@ -196,7 +196,7 @@
         app:layout_constraintHorizontal_bias="0.93"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintVertical_bias="0.023" />
 
     <Button
         android:id="@+id/btnTakePhoto"
