@@ -33,13 +33,13 @@ public interface UserDAO {
     @Query("SELECT * FROM users WHERE username = :username AND password = :password LIMIT 1")
     User login(String username, String password);
 
-    @Query("SELECT * FROM users WHERE username LIKE '%' || :searchQuery || '%'")
-    List<User> searchUsers(String searchQuery);
-
-    @Query("UPDATE users SET password = :newPassword WHERE userId = :userId")
-    void updatePassword(int userId, String newPassword);
-
-    @Query("UPDATE users SET password = :password WHERE username = :username")
-    void updatePasswordByUsername(String username, String password);
+//    @Query("SELECT * FROM users WHERE username LIKE '%' || :searchQuery || '%'")
+//    List<User> searchUsers(String searchQuery);
+//
+//    @Query("UPDATE users SET password = :newPassword WHERE userId = :userId")
+//    void updatePassword(int userId, String newPassword);
+//
+//    @Query("UPDATE users SET password = :password WHERE username = :username")
+//    void updatePasswordByUsername(String username, String password);
 
 }

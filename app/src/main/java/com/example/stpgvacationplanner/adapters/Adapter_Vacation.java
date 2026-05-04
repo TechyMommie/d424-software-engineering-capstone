@@ -1,5 +1,6 @@
 package com.example.stpgvacationplanner.adapters;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,6 +53,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
     }
 
     public void setData(List<Vacation> data){
+        Log.d("ADAPTER_TEST", "Adapter received: " + data.size());
         this.itemList = data;
         notifyDataSetChanged();
     }

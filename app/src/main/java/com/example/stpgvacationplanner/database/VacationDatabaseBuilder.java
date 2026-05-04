@@ -15,7 +15,7 @@ import com.example.stpgvacationplanner.entities.User;
 import com.example.stpgvacationplanner.entities.UserProfile;
 import com.example.stpgvacationplanner.entities.Vacation;
 
-@Database(entities = {Vacation.class, Excursion.class, User.class, UserProfile.class}, version = 19, exportSchema = false)
+@Database(entities = {Vacation.class, Excursion.class, User.class, UserProfile.class}, version = 22, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
     public abstract VacationDAO vacationDAO();
     public abstract ExcursionDAO excursionDAO();

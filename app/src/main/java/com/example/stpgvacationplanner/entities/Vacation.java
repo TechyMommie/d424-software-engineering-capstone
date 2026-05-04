@@ -21,7 +21,6 @@ public class Vacation {
         this.hotelName = hotelName;
         this.startDate = startDate;
         this.endDate = endDate;
-        //this.excursionId = excursionId.getExcursionID();
     }
 
     public int getUserId(){return userId;}

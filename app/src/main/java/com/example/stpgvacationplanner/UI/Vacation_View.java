@@ -2,6 +2,8 @@ package com.example.stpgvacationplanner.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 
@@ -20,6 +22,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +42,9 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
     private TextView txtCountdownTitle;
     private TextView txtCountdownDays;
     private int currentUserId;
+    private EditText txtSearchVacations;
+    private LiveData<List<Vacation>> currentVacationSource;
+    private List<Vacation> allUserVacations = new ArrayList<>();
 
 
     @Override
@@ -48,6 +55,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
 
         repository = new Repository(getApplication());
         currentUserId = getIntent().getIntExtra("USER_ID", -1);
+
 
         if (currentUserId == -1) {
             Toast.makeText(this, "User ID was not found.", Toast.LENGTH_SHORT).show();
@@ -77,32 +85,33 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
             getSupportActionBar().hide();
         }
 
-        currentUserId = getIntent().getIntExtra("USER_ID", -1);
         txtCountdownTitle = findViewById(R.id.txtCountdownTitle);
         txtCountdownDays = findViewById(R.id.txtCountdownDays);
-
-        loadVacationCountdown();
+        txtSearchVacations = findViewById(R.id.txtSearchVacations);
 
         recyclerView = findViewById(R.id.VacationViewExcursionRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         vacationAdapter = new  Adapter_Vacation(new ArrayList<>());
         vacationAdapter.setClickListener(this);
-
         recyclerView.setAdapter(vacationAdapter);
-        repository = new Repository(getApplication());
 
-        //itemVacationList = repository.getmAllVacations();
-        itemVacationList = repository.getVacationsByUserId(currentUserId);
-        repository.getVacationsByUserId(currentUserId).observe(this, vacation -> {
-            if(vacation == null)return;
-            vacationAdapter.setData(vacation);
+        //loadVacationsForUser();
+        loadVacations();
+        loadVacationCountdown();
+
+        txtSearchVacations.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterVacations(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) { }
         });
-
-//        repository.getmAllVacations().observe(this,vacation -> {
-//            if(vacation == null)return;
-//            vacationAdapter.setData(vacation);
-//        });
 
         FloatingActionButton fab = findViewById(R.id.AddFAB);
         fab.setOnClickListener(v->{
@@ -111,9 +120,124 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
             i.putExtra(EXTRA_MODE, MODE_ADD);
             startActivity(i);
         });
-
     }
 
+    private void loadVacations() {
+        repository.getVacationsByUserId(currentUserId).observe(this, vacations -> {
+            if (vacations == null) {
+                allUserVacations = new ArrayList<>();
+            } else {
+                allUserVacations = vacations;
+            }
+
+            Log.d("VACATION_TEST", "Loaded vacations: " + allUserVacations.size());
+
+            filterVacations(txtSearchVacations.getText().toString());
+        });
+    }
+
+    private void filterVacations(String searchText) {
+        if (allUserVacations == null) {
+            allUserVacations = new ArrayList<>();
+        }
+
+        String search = searchText == null ? "" : searchText.trim().toLowerCase();
+
+        Log.d("VACATION_TEST", "Searching: " + search);
+        Log.d("VACATION_TEST", "Available vacations: " + allUserVacations.size());
+
+        if (search.isEmpty()) {
+            Log.d("VACATION_TEST", "Empty search, showing all: " + allUserVacations.size());
+            vacationAdapter.setData(allUserVacations);
+            return;
+        }
+
+        List<Vacation> filteredList = new ArrayList<>();
+
+        Log.d("VACATION_TEST", "Filtered vacations: " + filteredList.size());
+        vacationAdapter.setData(filteredList);
+
+        for (Vacation vacation : allUserVacations) {
+            String title = vacation.getVacationTitle() == null ? "" : vacation.getVacationTitle().toLowerCase();
+            String hotel = vacation.getHotelName() == null ? "" : vacation.getHotelName().toLowerCase();
+            String start = vacation.getStartDate() == null ? "" : vacation.getStartDate().toLowerCase();
+            String end = vacation.getEndDate() == null ? "" : vacation.getEndDate().toLowerCase();
+
+            if (title.contains(search)
+                    || hotel.contains(search)
+                    || start.contains(search)
+                    || end.contains(search)) {
+                filteredList.add(vacation);
+            }
+        }
+
+        Log.d("VACATION_TEST", "Filtered vacations: " + filteredList.size());
+        vacationAdapter.setData(filteredList);
+    }
+
+//    private void loadVacations() {
+//        repository.getVacationsByUserId(currentUserId).observe(this, vacations -> {
+//            if (vacations == null) {
+//                allUserVacations = new ArrayList<>();
+//            } else {
+//                allUserVacations = vacations;
+//            }
+//
+//            filterVacations(txtSearchVacations.getText().toString());
+//        });
+//    }
+//
+//    private void filterVacations(String searchText) {
+//        String search = searchText == null ? "" : searchText.trim().toLowerCase();
+//
+//        if (search.isEmpty()) {
+//            vacationAdapter.setData(allUserVacations);
+//            return;
+//        }
+//
+//        List<Vacation> filteredList = new ArrayList<>();
+//
+//        for (Vacation vacation : allUserVacations) {
+//            if (vacation.getVacationTitle().toLowerCase().contains(search)
+//                    || vacation.getHotelName().toLowerCase().contains(search)
+//                    || vacation.getStartDate().toLowerCase().contains(search)
+//                    || vacation.getEndDate().toLowerCase().contains(search)) {
+//                filteredList.add(vacation);
+//            }
+//        }
+//
+//        vacationAdapter.setData(filteredList);
+//    }
+//    private void loadVacations(String searchText) {
+//        if (currentVacationSource != null) {
+//            currentVacationSource.removeObservers(this);
+//        }
+//
+//        if (searchText == null || searchText.trim().isEmpty()) {
+//            currentVacationSource = repository.getVacationsByUserId(currentUserId);
+//        } else {
+//            currentVacationSource = repository.searchVacationsByUserId(currentUserId, searchText.trim());
+//        }
+//
+//        currentVacationSource.observe(this, vacations -> {
+//            if (vacations == null) {
+//                vacationAdapter.setData(new ArrayList<>());
+//                return;
+//            }
+//
+//            vacationAdapter.setData(vacations);
+//
+//            if (vacations.isEmpty() && searchText != null && !searchText.trim().isEmpty()) {
+//                Toast.makeText(this, "No vacations found", Toast.LENGTH_SHORT).show();
+//            }
+//        });
+//    }
+
+//    private void loadVacationsForUser(){
+//        repository.getVacationsByUserId(currentUserId).observe(this, vacations -> {
+//            vacationAdapter.setData(vacations);
+//        });
+   // }
     private void loadVacationCountdown() {
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
         String today = sdf.format(new Date());
@@ -159,10 +283,19 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, clicked.getVacationId());
         startActivity(i);
     }
-
+//
+//    @Override
+//    protected void onResume(){
+//        super.onResume();
+//
+//        if (currentUserId != -1 && vacationAdapter != null) {
+////            loadVacations(txtSearchVacations.getText().toString());
+//            loadVacationCountdown();
+//        }
+//    }
     @Override
-    protected void onResume(){
-        //Refreshes list when returning.
+    protected void onResume() {
         super.onResume();
+        loadVacationCountdown();
     }
 }

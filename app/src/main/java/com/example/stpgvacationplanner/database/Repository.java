@@ -91,9 +91,9 @@ public class Repository {
     }
 
     /// ****** Vacations ******
-    public LiveData<List<Vacation>> getVacationsByUserId(int userId) {
-        return mVacationDAO.getVacationsByUserId(userId);
-    }
+//    public LiveData<List<Vacation>> getVacationsByUserId(int userId) {
+//        return mVacationDAO.getVacationsByUserId(userId);
+//    }
     public LiveData<List<Vacation>> getmAllVacations(){
             return mVacationDAO.getAllVacations();
     }
@@ -102,12 +102,12 @@ public class Repository {
         return mVacationDAO.getVacationById(vacationId);
     }
 
-    public void insertVacation(Vacation vacation) {
-        databaseExecutor.execute(()->{
-            try{mVacationDAO.Insert(vacation);}
-            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
-        });
-    }
+//    public void insertVacation(Vacation vacation) {
+//        databaseExecutor.execute(()->{
+//            try{mVacationDAO.Insert(vacation);}
+//            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
+//        });
+//    }
 
     public void updateVacation(Vacation vacation){
         databaseExecutor.execute(()->{
@@ -135,12 +135,20 @@ public class Repository {
         return mVacationDAO.deleteIfNoExcursions(vacationId) > 0;
     }
 
-    public int insertVacationReturnId(Vacation vacation){
-        databaseExecutor.execute(()->{
-            try{mVacationDAO.Insert(vacation);}
-            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
-        });
-        return vacation.getVacationId();
+//    public int insertVacationReturnId(Vacation vacation){
+//        databaseExecutor.execute(()->{
+//            try{mVacationDAO.Insert(vacation);}
+//            catch (Exception ex) { Log.e("DB", "insertVacation failed", ex); }
+//        });
+//        return vacation.getVacationId();
+//    }
+    public long insertVacationReturnId(Vacation vacation) {
+        try {
+            return mVacationDAO.insert(vacation);
+        } catch (Exception ex) {
+            Log.e("DB", "insertVacation failed", ex);
+            return -1;
+        }
     }
 
     /// ****** Excursions ******
@@ -194,6 +202,15 @@ public class Repository {
 
     public void updateUserProfile(UserProfile profile) {
         mUserProfileDAO.updateProfile(profile);
+    }
+
+    /// ****** Vacation Search ******
+    public LiveData<List<Vacation>> getVacationsByUserId(int userId) {
+        return mVacationDAO.getVacationsByUserId(userId);
+    }
+
+    public LiveData<List<Vacation>> searchVacationsByUserId(int userId, String searchText) {
+        return mVacationDAO.searchVacationsByUserId(userId, searchText);
     }
 
 }

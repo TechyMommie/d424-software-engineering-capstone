@@ -16,8 +16,11 @@ import java.util.List;
 @Dao
 public interface VacationDAO {
 
+//    @Insert(onConflict = OnConflictStrategy.IGNORE)
+//    void Insert(Vacation vacation);
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void Insert(Vacation vacation);
+    long insert(Vacation vacation);
 
     @Update
     void Update(Vacation vacation);
@@ -25,8 +28,8 @@ public interface VacationDAO {
     @Delete
     void Delete(Vacation vacation);
 
-    @Query("SELECT * FROM vacations WHERE userId = :userId")
-    LiveData<List<Vacation>> getVacationsByUserId(int userId);
+//    @Query("SELECT * FROM vacations WHERE userId = :userId")
+//    LiveData<List<Vacation>> getVacationsByUserId(int userId);
 
     @Query("SELECT COUNT(*) FROM vacations WHERE vacationId = :vacationId")
     int countByVacation(long vacationId);
@@ -37,14 +40,18 @@ public interface VacationDAO {
     @Query("SELECT * FROM vacations WHERE vacationId=:vacation")
     LiveData<Vacation> getVacationById(int vacation);
 
-    @Query("SELECT * FROM excursions WHERE vacationId = :vacationId ORDER BY date")
-    LiveData<List<Excursion>> getExcursionsForVacation(int vacationId);
+    @Query("SELECT * FROM vacations WHERE userId = :userId ORDER BY startDate ASC")
+    LiveData<List<Vacation>> getVacationsByUserId(int userId);
 
-//    @Query("SELECT * FROM vacations " +
-//            "WHERE startDate >= :today " +
-//            "ORDER BY startDate ASC " +
-//            "LIMIT 1")
-//    LiveData<Vacation> getClosestUpcomingVacation(String today);
+    @Query("SELECT * FROM vacations " +
+            "WHERE userId = :userId " +
+            "AND (vacationTitle LIKE '%' || :searchText || '%' " +
+            "OR hotelName LIKE '%' || :searchText || '%' " +
+            "OR startDate LIKE '%' || :searchText || '%' " +
+            "OR endDate LIKE '%' || :searchText || '%') " +
+            "ORDER BY startDate ASC")
+    LiveData<List<Vacation>> searchVacationsByUserId(int userId, String searchText);
+
     @Query("SELECT * FROM vacations " +
             "WHERE userId = :userId AND startDate >= :today " +
             "ORDER BY startDate ASC LIMIT 1")
