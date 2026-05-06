@@ -57,7 +57,4 @@ public class Excursion {
         return excursionId;
     }
 
-    public void setExcursionId(int excursionID) {
-        this.excursionId = excursionID;
-    }
 }

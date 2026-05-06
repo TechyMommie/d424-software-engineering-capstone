@@ -8,7 +8,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-import com.example.stpgvacationplanner.entities.Excursion;
 import com.example.stpgvacationplanner.entities.Vacation;
 
 import java.util.List;
@@ -20,16 +19,13 @@ public interface VacationDAO {
 //    void Insert(Vacation vacation);
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    long insert(Vacation vacation);
+    long Insert(Vacation vacation);
 
     @Update
     void Update(Vacation vacation);
 
     @Delete
     void Delete(Vacation vacation);
-
-//    @Query("SELECT * FROM vacations WHERE userId = :userId")
-//    LiveData<List<Vacation>> getVacationsByUserId(int userId);
 
     @Query("SELECT COUNT(*) FROM vacations WHERE vacationId = :vacationId")
     int countByVacation(long vacationId);

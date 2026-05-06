@@ -13,8 +13,6 @@ public class Vacation {
     private String endDate;
     private int userId;
 
-    //private Excursion excursionId; This may need to be a list?
-
     public Vacation(String vacationTitle, int vacationId, String hotelName, String startDate, String endDate) {
         this.vacationId = vacationId;
         this.vacationTitle = vacationTitle;
