@@ -7,7 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-//Helper class created to format date strings
+///Helper class created to format date strings
 public final class DateFmt {
         private static final SimpleDateFormat IN_TOSTR  = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy", Locale.US);
         private static final SimpleDateFormat OUT = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
@@ -20,7 +20,6 @@ public final class DateFmt {
         if (date == null) return "";
         return new SimpleDateFormat(PATTERN, Locale.US).format(date);
     }
-
 
     public static String format(String raw){
         if(raw == null || raw.trim().isEmpty()) return "";
@@ -38,7 +37,7 @@ public final class DateFmt {
         if (s.isEmpty()) return null;
 
         SimpleDateFormat fmt = new SimpleDateFormat(PATTERN, Locale.US);
-        fmt.setLenient(false); // <-- strict (02/31/2025 will fail)
+        fmt.setLenient(false);
         try {
             return fmt.parse(s);
         } catch (ParseException e) {

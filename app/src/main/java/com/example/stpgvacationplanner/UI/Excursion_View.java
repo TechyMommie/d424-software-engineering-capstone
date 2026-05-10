@@ -50,7 +50,5 @@ public class Excursion_View extends AppCompatActivity{
 
         excursionAdapter = new Adapter_Excursion(itemExcursionList);
         recyclerView.setAdapter(excursionAdapter);
-
-
     }
 }

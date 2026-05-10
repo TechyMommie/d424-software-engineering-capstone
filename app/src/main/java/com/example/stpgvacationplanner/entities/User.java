@@ -10,7 +10,7 @@ public class User {
     private String username;
     public String password;
 
-//*** Getters ***
+    ///*** Getters ***
     public int getUserId() {
         return userId;
     }
@@ -21,7 +21,7 @@ public class User {
         return password;
     }
 
-//*** Setters ***
+    ///*** Setters ***
     public void setUserId(int userId) {
         this.userId = userId;
     }

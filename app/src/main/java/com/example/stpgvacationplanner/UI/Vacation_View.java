@@ -175,74 +175,10 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         vacationAdapter.setData(filteredList);
     }
 
-//    private void loadVacations() {
-//        repository.getVacationsByUserId(currentUserId).observe(this, vacations -> {
-//            if (vacations == null) {
-//                allUserVacations = new ArrayList<>();
-//            } else {
-//                allUserVacations = vacations;
-//            }
-//
-//            filterVacations(txtSearchVacations.getText().toString());
-//        });
-//    }
-//
-//    private void filterVacations(String searchText) {
-//        String search = searchText == null ? "" : searchText.trim().toLowerCase();
-//
-//        if (search.isEmpty()) {
-//            vacationAdapter.setData(allUserVacations);
-//            return;
-//        }
-//
-//        List<Vacation> filteredList = new ArrayList<>();
-//
-//        for (Vacation vacation : allUserVacations) {
-//            if (vacation.getVacationTitle().toLowerCase().contains(search)
-//                    || vacation.getHotelName().toLowerCase().contains(search)
-//                    || vacation.getStartDate().toLowerCase().contains(search)
-//                    || vacation.getEndDate().toLowerCase().contains(search)) {
-//                filteredList.add(vacation);
-//            }
-//        }
-//
-//        vacationAdapter.setData(filteredList);
-//    }
-//    private void loadVacations(String searchText) {
-//        if (currentVacationSource != null) {
-//            currentVacationSource.removeObservers(this);
-//        }
-//
-//        if (searchText == null || searchText.trim().isEmpty()) {
-//            currentVacationSource = repository.getVacationsByUserId(currentUserId);
-//        } else {
-//            currentVacationSource = repository.searchVacationsByUserId(currentUserId, searchText.trim());
-//        }
-//
-//        currentVacationSource.observe(this, vacations -> {
-//            if (vacations == null) {
-//                vacationAdapter.setData(new ArrayList<>());
-//                return;
-//            }
-//
-//            vacationAdapter.setData(vacations);
-//
-//            if (vacations.isEmpty() && searchText != null && !searchText.trim().isEmpty()) {
-//                Toast.makeText(this, "No vacations found", Toast.LENGTH_SHORT).show();
-//            }
-//        });
-//    }
-
-//    private void loadVacationsForUser(){
-//        repository.getVacationsByUserId(currentUserId).observe(this, vacations -> {
-//            vacationAdapter.setData(vacations);
-//        });
-   // }
     private void loadVacationCountdown() {
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
         String today = sdf.format(new Date());
 
-        //repository.getClosestUpcomingVacation(today).observe(this, vacation -> {
         repository.getClosestUpcomingVacationByUserId(currentUserId, today).observe(this, vacation -> {
             if (vacation == null) {
                 txtCountdownTitle.setText("No Upcoming Vacation");
@@ -283,16 +219,7 @@ public class Vacation_View extends AppCompatActivity  implements VacationItemCli
         i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, clicked.getVacationId());
         startActivity(i);
     }
-//
-//    @Override
-//    protected void onResume(){
-//        super.onResume();
-//
-//        if (currentUserId != -1 && vacationAdapter != null) {
-////            loadVacations(txtSearchVacations.getText().toString());
-//            loadVacationCountdown();
-//        }
-//    }
+
     @Override
     protected void onResume() {
         super.onResume();

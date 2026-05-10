@@ -1,6 +1,6 @@
 package com.example.stpgvacationplanner.UI;
 
-import android.Manifest;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -14,12 +14,9 @@ import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 import com.example.stpgvacationplanner.R;
 import com.example.stpgvacationplanner.database.Repository;
@@ -78,7 +75,7 @@ public class User_Profile  extends AppCompatActivity {
 
         boolean isDarkMode = sharedPreferences.getBoolean(DARK_MODE_KEY, false);
 
-        //Set switch position
+        ///Set switch position
         switchDarkMode.setChecked(isDarkMode);
 
         switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -147,7 +144,6 @@ public class User_Profile  extends AppCompatActivity {
         );
 
         repository.saveUserProfile(profile);
-        //repository.updateUserProfile(profile);
 
         Toast.makeText(this, "Profile saved.", Toast.LENGTH_SHORT).show();
         finish();

@@ -74,7 +74,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             return;
         }
 
-        //Bind text editors.
+        ///Bind text editors.
         txtTitle = findViewById(R.id.title_txt);
         txtHotel = findViewById(R.id.hotel_txt);
         txtStart = findViewById(R.id.start_txt);
@@ -86,13 +86,13 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         excursionAdapter.setClickListener(this);
         recyclerView.setAdapter(excursionAdapter);
 
-        //Instantiate repository.
+        ///Instantiate repository.
         repository = new Repository(getApplication());
         repository.getVacation(vacationId).observe(this, v-> {
             if(v == null) return;
             currentVacation = v;
 
-            //Set text editors.
+            ///Set text editors.
             txtTitle.setText(v.getVacationTitle());
             txtHotel.setText(v.getHotelName());
             txtStart.setText(DateFmt.format(v.getStartDate()));
@@ -114,14 +114,13 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
             startActivity(i);
         });
 
-        // Alert user before deleting vacation (block if excursions exist).
+        /// Alert user before deleting vacation (block if excursions exist).
         findViewById(R.id.btnVacationDelete).setOnClickListener(v -> {
             if (currentVacation == null) {
                 Toast.makeText(this, "Nothing to delete.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            //Check excursions.
             final int count = lastExcursionCount;
 
             final String msg = (count > 0)
@@ -158,7 +157,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         });
 
 
-        //Open excursion empty edit view.
+        ///Open excursion empty edit view.
         findViewById(R.id.btnAddExcursion).setOnClickListener(v->{
             Intent i = new Intent(Detail_Vacation.this,Edit_Excursion.class);
             i.putExtra(Detail_Vacation.EXTRA_VACATION_ID, vacationId);
@@ -166,7 +165,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
         });
     }
 
-    //Open excursion edit view with data loaded for the excursion clicked.
+    ///Open excursion edit view with data loaded for the excursion clicked.
     @Override
     public void onClick(View v, int pos) {
         Excursion clicked = excursionAdapter.getItem(pos);
@@ -265,7 +264,7 @@ public class Detail_Vacation extends AppCompatActivity implements ExcursionItemC
                 if (s.isEmpty()) return "";
                 return DateFmt.format(s);
             }
-            if (val instanceof Long) { // epoch millis case
+            if (val instanceof Long) {
                 return df.format(new java.util.Date((Long) val));
             }
         } catch (Exception ignore) {}

@@ -180,7 +180,7 @@ public class Edit_Vacation extends AppCompatActivity {
             Date startAt9 = atNineAmLocal(existingVacation.getStartDate());
             Date endAt9   = atNineAmLocal(existingVacation.getEndDate());
 
-            // Cancel old alarms, then reschedule based on switches
+            /// Cancel old alarms, then reschedule based on switches
             AlarmHelper.cancelVacationStart(getApplicationContext(), vacationId);
             AlarmHelper.cancelVacationEnd(getApplicationContext(),   vacationId);
 
@@ -275,7 +275,6 @@ public class Edit_Vacation extends AppCompatActivity {
         schedulePendingAlertIfExist();
     }
 
-
     private Date atNineAmLocal(String yyyyMmDd) {
         Date d = DateFmt.parseStrict(yyyyMmDd);
         if (d == null) return null;
@@ -285,7 +284,5 @@ public class Edit_Vacation extends AppCompatActivity {
         java.time.ZonedDateTime zdt = ld.atTime(9, 0).atZone(zone);
         return new Date(zdt.toInstant().toEpochMilli());
     }
-
     /// ****** End Notifications Code ******
-
 }

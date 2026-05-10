@@ -21,42 +21,40 @@ public class Vacation {
         this.endDate = endDate;
     }
 
+    ///*** Getters ***
     public int getUserId(){return userId;}
-    public void setUserId(int userId){this.userId = userId;}
     public int getVacationId() {
         return vacationId;
     }
-
-    public void setVacationId(int vacationId) {
-        this.vacationId = vacationId;
+    public String getStartDate() {
+        return startDate;
     }
-
+    public String getHotelName() {
+        return hotelName;
+    }
+    public String getEndDate() {
+        return endDate;
+    }
     public String getVacationTitle() {
         return vacationTitle;
     }
 
+
+    ///*** Setters ***
+    public void setUserId(int userId){this.userId = userId;}
+    public void setVacationId(int vacationId) {
+        this.vacationId = vacationId;
+    }
     public void setVacationTitle(String vacationTitle) {
         this.vacationTitle = vacationTitle;
-    }
-
-    public String getHotelName() {
-        return hotelName;
     }
 
     public void setHotelName(String hotelName) {
         this.hotelName = hotelName;
     }
 
-    public String getStartDate() {
-        return startDate;
-    }
-
     public void setStartDate(String startDate) {
         this.startDate = startDate;
-    }
-
-    public String getEndDate() {
-        return endDate;
     }
 
     public void setEndDate(String endDate) {

@@ -23,19 +23,9 @@ public class UserProfile
         this.imageUri = imageUri;
     }
 
+    ///*** Getters ***
     public int getUserId(){
         return userId;
-    }
-
-    public void setUserId(int userId){
-        this.userId = userId;
-    }
-
-    public String getFirstName(){
-        return firstName;
-    }
-    public String getLastName(){
-        return lastName;
     }
     public String getEmail(){
         return email;
@@ -46,4 +36,17 @@ public class UserProfile
     public String getImageUri(){
         return imageUri;
     }
+    public String getFirstName(){
+        return firstName;
+    }
+    public String getLastName(){
+        return lastName;
+    }
+
+
+    ///*** Setters ***
+    public void setUserId(int userId){
+        this.userId = userId;
+    }
+
 }

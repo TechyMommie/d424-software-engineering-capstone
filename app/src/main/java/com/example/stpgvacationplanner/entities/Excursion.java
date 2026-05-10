@@ -28,33 +28,25 @@ public class Excursion {
         this.date = date;
         this.vacationId = vacationId;
     }
-
+    ///*** Getters ***
     public int getVacationId() {
         return vacationId;
     }
-
-    public void setVacationId(int vacationId) {
-        this.vacationId = vacationId;
+    public String getExcursionTitle() {
+        return excursionTitle;
     }
-
+    public int getExcursionId() {
+        return excursionId;
+    }
     public String getDate() {
         return date;
     }
 
-    public void setDate(String date) {
-        this.date = date;
-    }
 
-    public String getExcursionTitle() {
-        return excursionTitle;
-    }
-
+    ///*** Setters ***
+    public void setVacationId(int vacationId) {this.vacationId = vacationId;}
     public void setExcursionTitle(String excursionName) {
         this.excursionTitle = excursionName;
     }
-
-    public int getExcursionId() {
-        return excursionId;
-    }
-
+    public void setDate(String date) { this.date = date;}
 }

@@ -59,7 +59,6 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v){
                 Log.d("NAV","Button clicked");
-                 //Intent intent = new Intent(MainActivity.this, Vacation_View.class);
 
                 String username = txtEditUsername.getText().toString().trim();
                 String password = txtEditPassword.getText().toString().trim();

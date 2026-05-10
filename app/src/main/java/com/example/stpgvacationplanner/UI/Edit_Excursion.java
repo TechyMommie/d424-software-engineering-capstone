@@ -64,7 +64,7 @@ public class Edit_Excursion extends AppCompatActivity {
         else
             setTitle("Edit Excursion");
 
-        //Bind text editors.
+        ///Bind text editors.
         txtTitle = findViewById(R.id.title_edittext);
         txtDate = findViewById(R.id.date_editext);
         swAlertExcursion =findViewById(R.id.swAlertExcursion);
@@ -72,7 +72,7 @@ public class Edit_Excursion extends AppCompatActivity {
         attachDatePicker(txtDate);
         currentUserId = getIntent().getIntExtra("USER_ID", -1);
 
-        //If an excursion exist, load the date.
+        ///If an excursion exist, load the date.
         if(excursionId != -1){
              repository.getExcursion(excursionId).observe(this,e->{
                  if(e == null)return;
@@ -100,7 +100,7 @@ public class Edit_Excursion extends AppCompatActivity {
             return;
         }
 
-        //Sets cancel button and returns to previous screen.
+        ///Sets cancel button and returns to previous screen.
         findViewById(R.id.btnCancelExcursion).setOnClickListener(v->{
             setResult(RESULT_CANCELED);
             finish();

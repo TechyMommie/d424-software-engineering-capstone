@@ -27,7 +27,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
     @NonNull
     @Override
     public ViewHolder_Vacation onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        //Responsible for creating the view holder for the vacation view
+        ///Responsible for creating the view holder for the vacation view
         View itemView = LayoutInflater
                 .from(parent.getContext())
                 .inflate(R.layout.item_vacation,parent, false);
@@ -36,7 +36,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Vacation holder, int position) {
-        //Binds the data from the dataset to the Vacation view within the view holder.
+        ///Binds the data from the dataset to the Vacation view within the view holder.
         Vacation item = itemList.get(position);
         holder.txtTitle.setText(item.getVacationTitle());
         holder.txtHotel.setText(item.getHotelName());
@@ -47,8 +47,7 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
 
     @Override
     public int getItemCount() {
-        //Returns the total number of items in the dataset.
-        //Note: Add protection in case the count is zero
+        ///Returns the total number of items in the dataset.
         return itemList.size();
     }
 
@@ -60,7 +59,6 @@ public class Adapter_Vacation extends RecyclerView.Adapter<Adapter_Vacation.View
     public Vacation getItem(int position){return itemList.get(position);}
 
     public class ViewHolder_Vacation extends RecyclerView.ViewHolder implements View.OnClickListener{
-        //Holds references to the views within the item layout.
         TextView txtTitle,txtHotel,txtStartDate,txtEndDate;
         Vacation boundItem;
         public ViewHolder_Vacation(@NonNull View itemView){

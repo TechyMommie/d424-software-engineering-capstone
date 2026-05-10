@@ -8,10 +8,8 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.stpgvacationplanner.R;
-import com.example.stpgvacationplanner.dao.UserDAO;
 import com.example.stpgvacationplanner.database.Repository;
 import com.example.stpgvacationplanner.entities.User;
 
@@ -38,7 +36,7 @@ public class User_Registration extends AppCompatActivity {
         Button btnSaveNewUser = findViewById(R.id.btnSaveNewUser);
         Button btnCancelNewUser = findViewById(R.id.btnCancelNewUser);
 
-        //Check if password is empty.
+        ///Check if password is empty.
         btnSaveNewUser.setOnClickListener(v->{
             String username = txtEditNewUsername.getText().toString().trim();
             String password1 = txtEditNewPassword1.getText().toString().trim();

@@ -16,20 +16,20 @@ import com.example.stpgvacationplanner.helpers.DateFmt;
 import java.util.List;
 
 public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.ViewHolder_Excursion>{
-    //Holds reference to the views within the item layout.
-
     private List<Excursion> itemList;
     public ExcursionItemClickListener clickListener;
+
 
     public void setClickListener(ExcursionItemClickListener eListener){
         this.clickListener = eListener;
     }
+
     public Adapter_Excursion (List<Excursion>itemList){
         this.itemList = itemList;
     }
 
     public ViewHolder_Excursion onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        //Responsible for creating the view holder for the vacation view.
+        ///Responsible for creating the view holder for the vacation view.
         View itemView = LayoutInflater
                 .from(parent.getContext())
                 .inflate(R.layout.item_excursion,parent, false);
@@ -38,7 +38,7 @@ public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.Vi
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Excursion holder, int position){
-        //Binds the data from the dataset to the Excursion view within the view holder.
+        ///Binds the data from the dataset to the Excursion view within the view holder.
 
         Excursion item = itemList.get(position);
         holder.title.setText(item.getExcursionTitle());
@@ -75,7 +75,5 @@ public class Adapter_Excursion extends RecyclerView.Adapter<Adapter_Excursion.Vi
                 clickListener.onClick(v, getAdapterPosition());
             }
         }
-
-
     }
 }

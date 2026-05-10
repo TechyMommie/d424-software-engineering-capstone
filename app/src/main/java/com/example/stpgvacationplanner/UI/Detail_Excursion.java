@@ -77,11 +77,11 @@ public class Detail_Excursion extends AppCompatActivity {
             return;
         }
 
-        //Bind text editors.
+        ///Bind text editors.
         title = findViewById(R.id.title_txt);
         date = findViewById(R.id.date_txt);
 
-        //Instantiate repository.
+        ///Instantiate repository.
         repository = new Repository(getApplication());
         repository.getExcursion(excursionId).observe(this, e -> {
             if (e == null) return;
@@ -92,7 +92,7 @@ public class Detail_Excursion extends AppCompatActivity {
             date.setText(DateFmt.format(e.getDate()));
         });
 
-        //Open excursion edit view.
+        ///Open excursion edit view.
         findViewById(R.id.btnExcursionEdit).setOnClickListener(v->{
             Intent i = new Intent(Detail_Excursion.this, Edit_Excursion.class);
             i.putExtra("USER_ID", currentUserId);
@@ -101,7 +101,7 @@ public class Detail_Excursion extends AppCompatActivity {
         });
 
 
-        //Alert user before deleting an excursion.
+        ///Alert user before deleting an excursion.
         findViewById(R.id.btnExcursionDelete).setOnClickListener(v->{
             new AlertDialog.Builder(this)
                     .setTitle("Are you sure you want to delete this excursion?")
@@ -119,7 +119,5 @@ public class Detail_Excursion extends AppCompatActivity {
                     .setNegativeButton("Cancel",null)
                     .show();
         });
-
     }
-
 }
