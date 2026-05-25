@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "758607741460",
+    "project_id": "vacation-app-cd291",
+    "storage_bucket": "vacation-app-cd291.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:758607741460:android:e5a5e868eca2b563e51d01",
+        "android_client_info": {
+          "package_name": "com.example.stpgvacationplanner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDeRQqpFg3-sK7vG7yOhrRANbFgo6plc0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
